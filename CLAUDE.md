@@ -58,3 +58,22 @@ DNS 记录见 README。**别忘了 `site` 那行**，漏了会导致 og:image / 
 `heyuxuan0209/heyuxuan0209` 是 GitHub 个人主页的 profile README。
 它每天 6:30 从**本仓库**的 `src/data/articles.generated.json` 拉最新 5 篇文章，
 所以改这个文件的结构时，记得那边的 `.github/scripts/update_readme.py` 也要跟着改。
+
+### ⚠️ 已知未解决：那个 README 不在个人主页上显示
+
+2026-08-07 查证：github.com/heyuxuan0209 的 HTML 里没有 `profile-readme` 区块，
+但**所有配置都是对的** —— 仓库名与 login 字节级一致、public、非 fork、
+默认分支 `main`、`README.md` 在根目录 5.7KB、仓库页面本身渲染正常。
+对照 zarazhangrui 同样配置就有这个区块。判断是 GitHub 侧没建立特殊仓库关联。
+
+**别再重复试这些**（都试过，无效）：
+- 往仓库推新提交
+- 带缓存绕过参数重新抓页面
+- 把仓库改名再改回来
+
+**没试的**：改可见性 public → private → public。用户否决了 ——
+GitHub 弹窗明确说会移除失去访问权用户的 star，为这个牺牲 star 不划算。
+
+**下一步该做的是提 GitHub 工单**（https://support.github.com/），让他们后台重建索引。
+在那之前，README 内容照常自动更新，只是访客得点进仓库才看得到；
+用户 bio 里已经挂了个人站链接，那才是主要落点。
