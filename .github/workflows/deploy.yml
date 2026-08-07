@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '0 22 * * *'
   workflow_dispatch:
+    inputs:
+      force_refetch:
+        description: '强制重抓所有公众号文章的标题/封面/摘要（平时不用勾，走缓存更快）'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,6 +49,7 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_WIKI_TOKEN: ${{ secrets.FEISHU_WIKI_TOKEN }}
           FEISHU_TABLE_ID: ${{ secrets.FEISHU_TABLE_ID }}
+          FORCE_REFETCH: ${{ inputs.force_refetch && '1' || '' }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
