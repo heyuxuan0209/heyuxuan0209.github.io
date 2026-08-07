@@ -1,0 +1,104 @@
+---
+import { site, heroPoints } from '../data/site.js';
+import { stats } from '../data/stats.js';
+---
+
+<header class="section hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="hero-badge"><span class="dot"></span> build in public · 每周更新</span>
+
+      <h1>
+        我是<span class="grad">杰西卡</span><br />
+        做每天真的在用的 AI 产品
+      </h1>
+
+      <p class="hero-role">
+        AI 产品人<span class="sep">·</span>数字化转型专家 & FDE
+      </p>
+
+      <p class="hero-desc">{site.description}</p>
+
+      <ul class="hero-points">
+        {
+          heroPoints.map((t) => (
+            <li>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 8.5 6.2 12 13 4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{t}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">
+          看作品
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a class="btn" href="#follow">关注我</a>
+        <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="hero-stats">
+        {
+          stats.map((s) => (
+            <div>
+              <div class="v">{s.value}</div>
+              <div class="l">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="video-stage reveal">
+      <div class="phone">
+        <div class="phone-screen">
+          <video
+            id="hero-video"
+            src="/media/hero-demo.mp4"
+            poster="/media/hero-poster.jpg"
+            playsinline
+            preload="none"
+            controlslist="nodownload noplaybackrate"
+            disablepictureinpicture
+          ></video>
+          <button class="play-overlay" id="hero-play" type="button" aria-label="播放演示视频">
+            <span class="play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72L19 12 8 5.14Z"></path>
+              </svg>
+            </span>
+            <span class="play-label">播放演示 · 2 分钟</span>
+          </button>
+        </div>
+      </div>
+      <p class="video-caption">别再逼自己「把需求想清楚」<br />—— 和 AI 协作的方法</p>
+    </div>
+  </div>
+</header>
+
+<script>
+  const video = document.getElementById('hero-video');
+  const overlay = document.getElementById('hero-play');
+  if (video && overlay) {
+    // 控件只在开始播放后出现，封面态保持干净
+    overlay.addEventListener('click', () => {
+      video.controls = true;
+      overlay.hidden = true;
+      video.play().catch(() => {
+        overlay.hidden = false;
+      });
+    });
+    video.addEventListener('ended', () => {
+      video.controls = false;
+      video.currentTime = 0;
+      video.load();
+      overlay.hidden = false;
+    });
+  }
+</script>

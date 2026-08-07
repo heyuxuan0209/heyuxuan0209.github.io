@@ -1,0 +1,26 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# 系统 / 编辑器
+.DS_Store
+.vscode/
+.idea/
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 环境变量（飞书凭证在 .env.local 里，绝不能提交）
+.env
+.env.*
+!.env.example
+
+# 注意：以下产物需要提交，别加进忽略
+# src/data/articles.generated.json  —— 文章元数据缓存，CI 抓不到微信时靠它兜底
+# public/covers/                    —— 已下载的公众号封面

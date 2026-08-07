@@ -1,0 +1,25 @@
+{
+  "name": "heyuxuan0209.github.io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "杰西卡 · AI 产品人 · build in public — 个人作品集主页",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "sync": "npm run sync:feishu && npm run sync:articles && npm run sync:github",
+    "sync:feishu": "node scripts/fetch-feishu.mjs",
+    "sync:articles": "node scripts/fetch-articles.mjs",
+    "sync:github": "node scripts/fetch-github.mjs",
+    "sync:force": "node scripts/fetch-feishu.mjs && FORCE_REFETCH=1 node scripts/fetch-articles.mjs && node scripts/fetch-github.mjs",
+    "add": "node scripts/add-article.mjs",
+    "prebuild": "npm run sync",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.2.0",
+    "sharp": "^0.35.3"
+  }
+}

@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site.js';
+import generated from '../data/articles.generated.json';
+
+// 半自动同步：链接写在 src/data/articles.json，build 前由 scripts/fetch-articles.mjs
+// 抓 og 标题 / 封面 / 摘要，产物落在 articles.generated.json。
+const posts = (generated ?? []).slice(0, 9);
+const fmt = (d) => (d ? d.replace(/-/g, '.') : '');
+---
+
+<section class="section" id="writing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Writing</span>
+        <h2 class="section-title">写作</h2>
+        <p class="section-sub">
+          长文首发在公众号「{site.wechatAccount}」。写的都是自己做项目踩出来的东西 —— 结论好抄，坑不好抄。
+        </p>
+      </div>
+      <a class="btn btn-sm" href="#follow">订阅公众号</a>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="section-sub">文章同步中，稍后再来 —— 或直接到公众号「{site.wechatAccount}」看。</p>
+      ) : (
+        <div class="writing-grid">
+          {posts.map((p, i) => {
+            const href = p.url || '#follow';
+            const external = Boolean(p.url);
+            return (
+              <a class="post reveal" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                <div class="post-cover">
+                  {p.cover ? (
+                    <img src={p.cover} alt={p.title} loading="lazy" decoding="async" />
+                  ) : (
+                    <div class="post-cover-fallback">
+                      <span>{String(posts.length - i).padStart(2, '0')}</span>
+                    </div>
+                  )}
+                </div>
+                <div class="post-body">
+                  <div class="post-meta">
+                    <span>{fmt(p.date)}</span>
+                    <span>·</span>
+                    <span>{site.wechatAccount}</span>
+                  </div>
+                  <h3 class="post-title">{p.title}</h3>
+                  {p.summary && <p class="post-summary">{p.summary}</p>}
+                  <span class={external ? 'post-link' : 'post-link muted'}>
+                    {external ? '阅读全文 ↗' : '在公众号阅读 →'}
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

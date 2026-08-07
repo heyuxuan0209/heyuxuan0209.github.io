@@ -1,0 +1,33 @@
+---
+import { socials } from '../data/site.js';
+---
+
+<section class="section" id="follow">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Follow</span>
+        <h2 class="section-title">关注我</h2>
+        <p class="section-sub">同一批内容、四种形态：长文在公众号，卡片在小红书，过程在视频号和抖音。扫码即可。</p>
+      </div>
+    </div>
+
+    <div class="follow-grid">
+      {
+        socials.map((s) => (
+          <div class="qr-card reveal">
+            <div class="qr-frame" style={s.qrBg ? `background:${s.qrBg}` : undefined}>
+              <img src={s.qr} alt={`${s.name}二维码`} loading="lazy" decoding="async" width="640" height="640" />
+            </div>
+            <div class="qr-name">
+              <i style={`background:${s.accent}`} />
+              {s.name}
+            </div>
+            <div class="qr-handle">{s.handle}</div>
+            <p class="qr-note">{s.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

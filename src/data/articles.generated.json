@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://mp.weixin.qq.com/s/tq8vUI52kRXyn2ZvPDWwwg",
+    "title": "你效率提升 10 倍，你们公司为什么没有？",
+    "date": "2026-08-03",
+    "summary": "组织摩擦，正在吃掉你的 AI 红利",
+    "cover": "/covers/dec8c471316e.jpg",
+    "pending": false,
+    "titleHint": "10 倍的个体，1.2 倍的组织",
+    "dateHint": "2026-08-03"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/7LPsQAxA_W0pHMr40kSQfg",
+    "title": "会说话的 agent，多半不干活",
+    "date": "2026-08-02",
+    "summary": "agent 的存在感，和它干的活成反比",
+    "cover": "/covers/e75a56e23c5a.jpg",
+    "pending": false,
+    "titleHint": "会说话的 agent，多半不干活",
+    "dateHint": "2026-08-02"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/K9t1P6SaO0Bwlo2khO43xg",
+    "title": "有些需求，天生说不清",
+    "date": "2026-07-29",
+    "summary": "为什么有时一句话 AI 就懂，有时一千字它还不懂？不是它时灵时不灵，是需求换了种类，而你的方法没换。",
+    "cover": "/covers/17771f5c422b.jpg",
+    "pending": false,
+    "titleHint": "有些需求，天生说不清",
+    "dateHint": "2026-07-29"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/ORSw3MRdgn3dbwfE92ys2w",
+    "title": "当所有人都能做到 80 分",
+    "date": "2026-07-28",
+    "summary": "AI 时代，普通人的存折里该存什么",
+    "cover": "/covers/7ebea20eb1a8.jpg",
+    "pending": false,
+    "titleHint": "当所有人都能做到 80 分",
+    "dateHint": "2026-07-28"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/_X7cuARgdmdNZ-68V5g6yQ",
+    "title": "AI 大会上，他戴着安全帽上台",
+    "date": "2026-07-27",
+    "summary": "同一个下午，从湾区到芜湖——中国企业 AI 落地的两个极端，第一次同台。",
+    "cover": "/covers/a2ccc6d53f7b.jpg",
+    "pending": false,
+    "titleHint": "AI 大会上，他戴着安全帽上台",
+    "dateHint": "2026-07-27"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/xO1FfvZuazfKHhIhx3-4sQ",
+    "title": "她开会没带 PPT，只带了一个 agent",
+    "date": "2026-07-26",
+    "summary": "我去了趟飞书AI绝活大会，回来两天脑子还是嗡嗡的。会还没开完，JD 写好了、数查完了、看板上线了，agent 还顺手点了杯抹茶拿铁。这不是功能演示，是一次工作形态的预告。",
+    "cover": "/covers/86b45ac6b4fb.jpg",
+    "pending": false,
+    "titleHint": "她开会没带 PPT，只带了一个 agent",
+    "dateHint": "2026-07-26"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/2PRV0Y9-HWfJgAo7y3FBrw",
+    "title": "当“造东西”不再稀缺，产品人还剩下什么",
+    "date": "2026-07-26",
+    "summary": "造东西不再稀缺AI 时代，产品人真正该干的三件事",
+    "cover": "/covers/6727f263b97d.jpg",
+    "pending": false,
+    "titleHint": "当“造东西”不再稀缺，产品人还剩下什么",
+    "dateHint": "2026-07-26"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/aCpTVy8ifztEbFLcPbeb3A",
+    "title": "AI 早就够强了，是我们把它拴住了",
+    "date": "2026-07-24",
+    "summary": "提示词工程被高估了。AI 的潜力早就超过了我们使用它的方式——那些越写越长的指令、越描越细的规格书，反而把它拴住了。这篇文章聊一个反直觉的真相：和 AI 干活，敢放手比会说话更重要。",
+    "cover": "/covers/f75c6aa963cf.jpg",
+    "pending": false,
+    "titleHint": "AI 早就够强了，是我们把它拴住了",
+    "dateHint": "2026-07-24"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/akZzzcSb27Wuvc5PrS1kSQ",
+    "title": "和 AI 高效协作，可能\"说清楚\"只对了一半",
+    "date": "2026-07-21",
+    "summary": "文字聊三天，不如 HTML 点三下。一个不写代码的人，用 vibecoding 重构知识工作台的半年经验，浓缩成一条最狠的教训。",
+    "cover": "/covers/82148cb9ecd6.jpg",
+    "pending": false,
+    "titleHint": "和 AI 高效协作，可能“说清楚”只对了一半",
+    "dateHint": "2026-07-21"
+  },
+  {
+    "url": "https://mp.weixin.qq.com/s/s5Q8wZU85Wxt0tlJC_Ng4w",
+    "title": "我的收藏夹从「稍后读」变成了「已读懂」：一个开源小工具的诞生",
+    "date": "2026-07-17",
+    "summary": "把「稍后读」变成「已读懂」。我把自己知识库里按得最多的那个按钮，抽出来做成了开源工具：长文、播客、B站、小宇宙都能吃，英文内容直接出中文解读，音频本地转写不上云。文章里写了它的诞生过程，和一次被 AI 的「自信幻觉」坑过的教训。",
+    "cover": "/covers/79e45f8e9104.jpg",
+    "pending": false,
+    "titleHint": "我的收藏夹从「稍后读」变成了「已读懂」：一个开源小工具的诞生",
+    "dateHint": "2026-07-17"
+  }
+]

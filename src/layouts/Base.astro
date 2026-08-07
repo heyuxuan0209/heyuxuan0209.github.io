@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#08080a" />
+
+    <!-- 有 JS 才开启进场动画；没有 JS 时内容默认可见 -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: site.name,
+        alternateName: site.nameEn,
+        jobTitle: site.role,
+        description: site.description,
+        url: site.url,
+        sameAs: [site.github],
+      })}
+    />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // 导航滚动态
+      const nav = document.querySelector('.nav');
+      const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // 进场动画
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+      );
+      const revealables = document.querySelectorAll('.reveal');
+      revealables.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+        io.observe(el);
+      });
+
+      // 兜底：任何原因导致观察器没触发，3 秒后强制显示，绝不让内容永远消失
+      setTimeout(() => revealables.forEach((el) => el.classList.add('in')), 3000);
+
+      // 卡片光标跟随高光
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (ev) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
+        });
+      });
+    </script>
+  </body>
+</html>
