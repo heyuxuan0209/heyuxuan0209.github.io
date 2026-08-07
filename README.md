@@ -89,17 +89,23 @@ npm run sync
 
 跑完提交（`articles.json` / `articles.generated.json` / `public/covers/` 都要提交），push 后 1–2 分钟上线。
 
-### 想让它彻底全自动
+### 已经是全自动了 ✅
 
-在仓库 `Settings → Secrets and variables → Actions` 加两个 Secret：
+仓库里配好了这四个 Secret（用的是「个人站文章同步」这个**只读专用飞书应用**，
+权限只有「读知识空间 + 读多维表格」，不是 knowledge-workbench 那把全权限主应用）：
 
-- `FEISHU_APP_ID`
-- `FEISHU_APP_SECRET`
+`FEISHU_APP_ID` · `FEISHU_APP_SECRET` · `FEISHU_WIKI_TOKEN` · `FEISHU_TABLE_ID`
 
-（值就是 `knowledge-workbench/backend/.env` 里那两个）
+所以现在的日常是：
 
-加完之后：**你只要在飞书表里登记新文章，第二天早 6 点的定时构建会自动把它搬上站，你什么都不用做。**
-不加也能跑，只是每次得本地 `npm run sync` + push。
+> **你在飞书表里登记一篇新公众号文章 → 第二天早 6 点站上自动出现（含封面）→ 早 6:30 GitHub 主页也跟着更新。你什么都不用做。**
+
+已实测：GitHub 的 runner 能正常访问 mp.weixin.qq.com，标题 / 封面 / 摘要都抓得到。
+
+**想立刻上线不想等到早 6 点**：去 Actions → Deploy to GitHub Pages → Run workflow。
+那里还有个「强制重抓」勾选框，需要刷新已有文章的标题 / 封面时勾上。
+
+### 手动加一篇（不走飞书）
 
 ### 手动加一篇（不走飞书）
 
