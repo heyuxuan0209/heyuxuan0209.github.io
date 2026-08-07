@@ -36,11 +36,14 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 配上这两个 Secret，飞书「发布与复盘」表就是文章的真源，
-          # 新发一篇公众号长文登记进表，下次构建（或第二天早 6 点的定时构建）站上自动出现。
-          # 没配也不会报错，只是走 articles.json 里已提交的内容。
+          # 飞书「发布与复盘」表是文章的真源：新发一篇公众号长文登记进表，
+          # 下次构建（或第二天早 6 点的定时构建）站上自动出现。
+          # 用的是只读专用应用，权限只有「读知识空间 + 读多维表格」。
+          # 任何一个 Secret 缺失都只是跳过同步，不会让构建失败。
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_WIKI_TOKEN: ${{ secrets.FEISHU_WIKI_TOKEN }}
+          FEISHU_TABLE_ID: ${{ secrets.FEISHU_TABLE_ID }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
