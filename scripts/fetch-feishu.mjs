@@ -78,16 +78,23 @@ async function main() {
   if (!cfg) return;
 
   const BASE = cfg.base.replace(/\/$/, '');
-  const call = async (url, init) => {
+  // 出错时要说清是哪一步、以及各配置项的长度（长度能暴露"值被写成 '-' / 带了引号 / 空"
+  // 这类问题，又不会泄露凭证本身 —— CI 里排查全靠它）
+  const shape = () =>
+    `app_id:${cfg.id.length} secret:${cfg.secret.length} wiki:${cfg.wikiToken.length} table:${cfg.tableId.length}`;
+
+  const call = async (step, url, init) => {
     const res = await fetch(url, { ...init, signal: AbortSignal.timeout(20000) });
     const json = await res.json();
-    if (json.code !== 0) throw new Error(`飞书 API ${json.code}: ${json.msg}`);
+    if (json.code !== 0) {
+      throw new Error(`${step} 失败 —— 飞书 API ${json.code}: ${json.msg}｜配置长度 ${shape()}`);
+    }
     return json;
   };
   // 鉴权接口把 token 放在响应顶层，其余接口的数据在 data 里
-  const api = async (url, init) => (await call(url, init)).data;
+  const api = async (step, url, init) => (await call(step, url, init)).data;
 
-  const auth = await call(`${BASE}/open-apis/auth/v3/tenant_access_token/internal`, {
+  const auth = await call('① 鉴权', `${BASE}/open-apis/auth/v3/tenant_access_token/internal`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ app_id: cfg.id, app_secret: cfg.secret }),
@@ -96,6 +103,7 @@ async function main() {
 
   // wiki 节点 → 多维表格 app_token
   const node = await api(
+    '② 读知识库节点',
     `${BASE}/open-apis/wiki/v2/spaces/get_node?token=${cfg.wikiToken}&obj_type=wiki`,
     { headers: H }
   );
@@ -105,6 +113,7 @@ async function main() {
   let pageToken = '';
   do {
     const data = await api(
+      '③ 读表格记录',
       `${BASE}/open-apis/bitable/v1/apps/${appToken}/tables/${cfg.tableId}/records?page_size=200${
         pageToken ? `&page_token=${pageToken}` : ''
       }`,
