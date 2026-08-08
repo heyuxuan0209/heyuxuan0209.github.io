@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site.js';
-const year = new Date().getFullYear();
 ---
 
 <section class="section" id="contact">
@@ -13,19 +12,9 @@ const year = new Date().getFullYear();
       </p>
       <div class="contact-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>发邮件</a>
-        <a class="btn" href="#follow">加公众号 / 小红书</a>
+        <button class="btn" type="button" data-wx-open>加公众号 / 小红书</button>
         <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </div>
 </section>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <span>© {year} {site.name} · {site.tagline}</span>
-    <span>
-      Astro 静态站 · 部署在 GitHub Pages ·
-      <a href={`${site.github}/${site.githubUser}.github.io`} target="_blank" rel="noopener">本站源码 ↗</a>
-    </span>
-  </div>
-</footer>

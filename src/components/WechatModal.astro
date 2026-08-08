@@ -1,0 +1,43 @@
+---
+import { site, socials } from '../data/site.js';
+
+// 微信公众号没有网页端一键关注 —— 任何「关注」按钮最后都得落到二维码或搜索。
+// 摩擦最小的真实路径：
+//   手机 / 微信内 → 点进任意一篇文章，文章顶部的公众号名片就能关注（一步到位）
+//   电脑上       → 只能扫码，配一个复制公众号名的按钮，去微信搜
+// 所以主按钮是「读最新一篇」，二维码是兜底，不是主路径。
+import generated from '../data/articles.generated.json';
+
+const wechat = socials.find((s) => s.key === 'wechat');
+const latest = (generated ?? []).find((a) => a.url)?.url;
+---
+
+<div class="modal" id="wx-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="订阅公众号">
+    <button class="modal-x" type="button" data-wx-close aria-label="关闭">×</button>
+    <h3>订阅「{site.wechatAccount}」</h3>
+    <p class="modal-hint">
+      微信公众号没有网页一键关注。<br />
+      <b>手机上最快</b>：点下面读最新一篇，文章顶部点公众号名即可关注。
+    </p>
+
+    {
+      latest && (
+        <div class="modal-acts">
+          <a class="btn btn-primary btn-sm" href={latest} target="_blank" rel="noopener">
+            读最新一篇 →
+          </a>
+        </div>
+      )
+    }
+
+    {wechat && <img src={wechat.qr} alt="公众号二维码" width="640" height="640" loading="lazy" />}
+    <p class="modal-hint">电脑上扫码 · 微信里长按识别</p>
+
+    <div class="modal-acts">
+      <button class="btn btn-sm" type="button" data-copy={site.wechatAccount}>复制公众号名</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>

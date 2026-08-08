@@ -1,6 +1,10 @@
 // 作品集。新增作品 = 往这个数组里加一项。
-// featured: true 的作品会占满整行（旗舰位）。
-// links: { demo, repo } —— demo 有值时卡片会显示「在线 Demo」按钮。
+// featured: true 的作品会用旗舰版式（标题更大、背景带金色渐变）。
+// links: { demo, repo, extra } —— demo 有值时卡片会显示「打开 Demo」按钮。
+// media: { video, poster, label, cta } —— 卡片右侧的演示位。
+//   video 进视野才加载并自动播放（静音循环），滚走自动暂停，见 Projects.astro。
+//   没有 media 的条目会退化成「待录制」占位框，提醒自己去补素材。
+//   tall: true 用素材原始比例（教程视频是 3024×2194，用统一 16:10 会裁掉底部字幕）。
 export const projects = [
   {
     slug: 'knowledge-workbench',
@@ -18,29 +22,13 @@ export const projects = [
     ],
     tags: ['Claude Code', 'Agent 工作流', '飞书', '内容飞轮'],
     links: { repo: 'https://github.com/heyuxuan0209/knowledge-workbench' },
+    media: {
+      video: '/media/knowledge-workbench.mp4',
+      poster: '/media/knowledge-workbench-poster.jpg',
+      label: '飞轮三步',
+      tall: true,
+    },
     status: 'build in public',
-  },
-  {
-    slug: 'read-anything',
-    name: 'read-anything',
-    zh: '任意链接 → 中文解读',
-    tagline: '网页 / 播客 / 视频 / X 链接 → 中文结构化解读 → NotebookLM 式对话',
-    description:
-      '自包含 skill，任何能跑 shell 的 AI agent 都能用。丢一个链接进来，拿到摘要、要点、金句中英对照，再就着它继续追问。',
-    highlights: ['自包含，不依赖特定平台，agent 无关', '摘要 / 要点 / 金句中英对照一次给全'],
-    tags: ['Agent Skill', '开源', '信息处理'],
-    links: { repo: 'https://github.com/heyuxuan0209/read-anything' },
-  },
-  {
-    slug: 'watch-anything',
-    name: 'watch-anything',
-    zh: '让 AI 替你看视频',
-    tagline: 'X / YouTube / B站 视频链接 → 一眼看完的中文卡片',
-    description:
-      'read-anything 的姊妹：read 管读文字，watch 管看视频。自动下载音轨、转写、出中文卡片（全文 / 摘要 / 要点 / 金句中英对照），再存进灵感库。',
-    highlights: ['抓取 + 转写 + 中文卡片，全程本地跑', '产物是 markdown，随手存进自己的灵感库'],
-    tags: ['Agent Skill', '开源', '视频理解'],
-    links: { repo: 'https://github.com/heyuxuan0209/watch-anything' },
   },
   {
     slug: 'mall-operation-system',
@@ -55,7 +43,13 @@ export const projects = [
       demo: 'https://mall-operation-system.vercel.app',
       repo: 'https://github.com/heyuxuan0209/mall-operation-system',
     },
-    demoLabel: '在线 Demo',
+    demoLabel: '打开 Demo',
+    media: {
+      video: '/media/mall.mp4',
+      poster: '/media/mall-poster.jpg',
+      label: '真实录屏',
+      cta: '自己点点看',
+    },
   },
   {
     slug: 'lawyer-ai',
@@ -63,57 +57,44 @@ export const projects = [
     zh: '法律 AI 产品组合',
     tagline: '把混乱的咨询记录，整理成律师可改、可确认、可交付的工作底稿',
     description:
-      '面向律师客户咨询场景的 AI 产品探索。当前主线是劳动争议付费咨询助手 MVP，另有法律文书脱敏网关、工作流底座等模块在推进。',
+      '面向律师客户咨询场景的 AI 产品探索。当前主线是劳动争议付费咨询助手 MVP —— 边说边转写，右侧同步长出案情要点、追问建议和方案草稿。另有法律文书脱敏网关、工作流底座等模块在推进。',
     highlights: ['咨询助手 MVP 已上线体验', '文书脱敏 / 工作流底座 / 共享法律语义层'],
     tags: ['法律 AI', '产品探索', 'MVP'],
     links: {
       demo: 'https://prototype-pi-weld.vercel.app',
       repo: 'https://github.com/heyuxuan0209/Lawyer-AI',
     },
-    demoLabel: '在线 Demo',
+    demoLabel: '打开 Demo',
+    media: {
+      video: '/media/lawyer-ai.mp4',
+      poster: '/media/lawyer-ai-poster.jpg',
+      label: '真实录屏',
+      cta: '自己点点看',
+    },
   },
   {
-    slug: 'kol-match',
-    name: 'KOL-match',
-    zh: '达人投放决策系统',
-    tagline: '电商达人投放：从「找人」变成「分组 + 排期 + 先谈名单」',
+    slug: 'y-line',
+    name: '人字纪 · The Y-Line',
+    zh: '百年京张 AI 创新带 · 正式参赛方案',
+    tagline: '全球首次把 43.6 km² 真实城市设计开放给 AI Agent —— 我和 Claude Code 一起投的标',
     description:
-      '围绕抖音主声量、小红书高客单种草、视频号高性价比测试三条线，输出一套可执行的达人分组、适合渠道、建议合作方式和首轮先谈名单。Web 端与命令行端双形态。',
-    highlights: ['Web + CLI 双入口', '已跑通冲牙器新品投放真实场景'],
-    tags: ['电商', '投放决策', 'Python'],
-    links: { repo: 'https://github.com/heyuxuan0209/KOL-match' },
-  },
-  {
-    slug: 'open-skills',
-    name: 'open-skills',
-    zh: '实战踩坑攒出来的 Skills',
-    tagline: '在真实项目里用出来、清洗后开源的 Claude Code / Agent Skills',
-    description:
-      '每个 skill 都不是「设计」出来的，是被坑出来的。deep-clean（定期大扫除）核心是一条实战教训：AI 最会把文件夹摆整齐，最容易跳过核对内容 —— 所以分诊可以看名字，归档必须验内容。',
-    highlights: ['deep-clean：验证式归档，删除只出候选清单', 'README 只讲怎么用，坑的故事在文章里'],
-    tags: ['Claude Code', '开源', 'Skill'],
-    links: { repo: 'https://github.com/heyuxuan0209/open-skills' },
-  },
-  {
-    slug: 'codex-feishu-bridge',
-    name: 'codex-feishu-bridge',
-    zh: 'Codex → 飞书机器人',
-    tagline: '把 Codex CLI 桥接成飞书 / Lark 机器人，空闲不烧 token',
-    description:
-      '本地 patch lark-channel-bridge + 扫码建机器人 + macOS launchd 后台常驻。让手机上的飞书变成随时能用的 agent 入口。',
-    highlights: ['launchd 常驻，开机自启', '空闲态零 token 消耗'],
-    tags: ['飞书', 'Codex CLI', '自动化'],
-    links: { repo: 'https://github.com/heyuxuan0209/codex-feishu-bridge' },
-  },
-  {
-    slug: 'mindforge',
-    name: 'mindforge',
-    zh: '多 AI 协作终端',
-    tagline: 'Terminal-based multi-AI collaboration，自动管理上下文与决策',
-    description:
-      '一个终端里让多个 AI 一起干活的工具：自动传递上下文、记录分歧与决策过程，避免每换一个模型就要重讲一遍背景。',
-    highlights: ['自动 context 传递', '决策记录可回溯'],
-    tags: ['多 Agent', 'CLI', '开源'],
-    links: { repo: 'https://github.com/heyuxuan0209/mindforge' },
+      '1909 年詹天佑在青龙桥画下「人」字形铁路，而「人」字分叉与 git branch 是同一个图形。方案用 city-as-repo 把城市治理写成仓库：城市 issue → 全球 PR → 人类评审 → 每年九月 Merge Day 鸣钟合并。',
+    highlights: [
+      '9 层 GeoJSON + 复算指标 + 1.6 万字报告 + A3/A0 图纸，自检四关全 PASS',
+      '已作为 PR #280 正式提交到 open-city-ai/haidian',
+    ],
+    tags: ['城市设计', 'Claude Code', 'GeoJSON', '开源征集'],
+    links: {
+      demo: 'https://heyuxuan0209.github.io/y-line/',
+      repo: 'https://github.com/heyuxuan0209/y-line',
+      extra: { label: '正式 PR', href: 'https://github.com/open-city-ai/haidian/pull/280' },
+    },
+    demoLabel: '在线漫游',
+    media: {
+      video: '/media/y-line.mp4',
+      poster: '/media/y-line-poster.jpg',
+      label: '方案漫游',
+      cta: '自己走一遍',
+    },
   },
 ];

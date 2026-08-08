@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projects } from '../src/data/projects.js';
+import { skills } from '../src/data/skills.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src/data/github.generated.json');
@@ -19,11 +20,16 @@ const USER = 'heyuxuan0209';
 
 const log = (...a) => console.log('[github]', ...a);
 
-// 从 projects.js 里的 repo 链接反推出 owner/name
+// 从 projects.js / skills.js 里的 repo 链接反推出 owner/name。
+// skills 用 starRepo ?? repo —— deep-clean 的 repo 指向子目录，取 star 得回到仓库根。
 const wanted = new Map();
-for (const p of projects) {
-  const m = (p.links?.repo || '').match(/github\.com\/([^/]+)\/([^/#?]+)/i);
-  if (m) wanted.set(`${m[1]}/${m[2]}`.toLowerCase(), p.slug);
+const sources = [
+  ...projects.map((p) => [p.slug, p.links?.repo]),
+  ...skills.map((s) => [s.slug, s.starRepo ?? s.repo]),
+];
+for (const [slug, url] of sources) {
+  const m = (url || '').match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+  if (m) wanted.set(`${m[1]}/${m[2]}`.toLowerCase(), slug);
 }
 
 async function main() {

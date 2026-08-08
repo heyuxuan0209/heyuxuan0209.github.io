@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import WechatModal from '../components/WechatModal.astro';
+import Footer from '../components/Footer.astro';
+import TabBar from '../components/TabBar.astro';
+import { site } from '../data/site.js';
+import generated from '../data/articles.generated.json';
+
+// 归档页：全部文章按月分组。不放封面 —— 加载快，也让人一眼扫完标题。
+const all = (generated ?? []).filter((a) => a.title);
+const groups = [];
+for (const a of all) {
+  const key = (a.date || '').slice(0, 7) || '未标日期';
+  const last = groups.at(-1);
+  if (last && last.key === key) last.items.push(a);
+  else groups.push({ key, items: [a] });
+}
+const label = (k) => (k === '未标日期' ? k : `${k.slice(0, 4)} 年 ${Number(k.slice(5, 7))} 月`);
+const day = (d) => (d ? d.slice(8, 10) : '--');
+const title = `写作归档 · ${site.name}`;
+const description = `${site.name}的全部长文，首发公众号「${site.wechatAccount}」。项目复盘、方法论、踩坑记录。`;
+---
+
+<Base title={title} description={description}>
+  <Nav anchorBase="/" />
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Archive</span>
+            <h1 class="section-title">写作归档</h1>
+            <p class="section-sub">
+              全部 {all.length} 篇，首发公众号「{site.wechatAccount}」。
+              精选几篇在<a href="/#writing" class="inline-link">首页</a>，这里是完整清单。
+            </p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-wx-open>订阅公众号</button>
+        </div>
+
+        {
+          groups.map((g) => (
+            <div class="archive-group reveal">
+              <h2 class="archive-month">{label(g.key)}</h2>
+              <div class="archive-list">
+                {g.items.map((a) => (
+                  <a class="archive-row" href={a.url} target="_blank" rel="noopener">
+                    <span class="archive-day">{day(a.date)}</span>
+                    <span class="archive-text">
+                      <b>{a.title}</b>
+                      {a.summary && <span>{a.summary}</span>}
+                    </span>
+                    <span class="archive-arrow">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+
+        <div class="writing-more reveal">
+          <a class="btn" href="/">← 回首页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <TabBar anchorBase="/" />
+  <WechatModal />
+</Base>

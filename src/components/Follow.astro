@@ -8,7 +8,10 @@ import { socials } from '../data/site.js';
       <div>
         <span class="eyebrow">Follow</span>
         <h2 class="section-title">关注我</h2>
-        <p class="section-sub">同一批内容、四种形态：长文在公众号，卡片在小红书，过程在视频号和抖音。扫码即可。</p>
+        <p class="section-sub">
+          同一批内容、四种形态：长文在公众号，卡片在小红书，过程在视频号和抖音。
+          电脑上扫码，手机上复制账号名去 App 里搜更快。
+        </p>
       </div>
     </div>
 
@@ -25,6 +28,11 @@ import { socials } from '../data/site.js';
             </div>
             <div class="qr-handle">{s.handle}</div>
             <p class="qr-note">{s.note}</p>
+            {s.copy && (
+              <button class="btn btn-sm qr-copy" type="button" data-copy={s.copy.value}>
+                {s.copy.label}
+              </button>
+            )}
           </div>
         ))
       }

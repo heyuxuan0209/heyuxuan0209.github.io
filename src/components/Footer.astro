@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© {year} {site.name} · {site.tagline}</span>
+    <span>
+      Astro 静态站 · 部署在 GitHub Pages ·
+      <a href={`${site.github}/${site.githubUser}.github.io`} target="_blank" rel="noopener">本站源码 ↗</a>
+    </span>
+  </div>
+</footer>

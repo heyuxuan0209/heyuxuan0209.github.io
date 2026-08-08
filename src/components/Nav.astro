@@ -1,19 +1,25 @@
 ---
 import { site } from '../data/site.js';
+
+// 首页用锚点，其它页（/writing）要先回首页再跳
+const { anchorBase = '' } = Astro.props;
+const to = (hash) => `${anchorBase}${hash}`;
 ---
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href={anchorBase || '#top'}>
       <span class="brand-mark">杰</span>
       <span>{site.name}</span>
     </a>
 
     <div class="nav-links">
-      <a href="#work">作品</a>
-      <a href="#writing">写作</a>
-      <a href="#follow">关注我</a>
-      <a href="#contact" data-secondary>联系</a>
+      <a href={to('#work')}>作品</a>
+      <a href={to('#skills')}>Skills</a>
+      <a href={to('#writing')}>文章</a>
+      <a href={to('#about')}>关于我</a>
+      <a href={to('#follow')}>关注</a>
+      <a href={to('#contact')} data-secondary>联系</a>
     </div>
 
     <div class="nav-cta">

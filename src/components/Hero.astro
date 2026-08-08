@@ -13,24 +13,7 @@ import { stats } from '../data/stats.js';
         做每天真的在用的 AI 产品
       </h1>
 
-      <p class="hero-role">
-        AI 产品人<span class="sep">·</span>数字化转型专家 & FDE
-      </p>
-
       <p class="hero-desc">{site.description}</p>
-
-      <ul class="hero-points">
-        {
-          heroPoints.map((t) => (
-            <li>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M3 8.5 6.2 12 13 4.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>{t}</span>
-            </li>
-          ))
-        }
-      </ul>
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="#work">
@@ -39,45 +22,61 @@ import { stats } from '../data/stats.js';
             <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
-        <a class="btn" href="#follow">关注我</a>
-        <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub</a>
-      </div>
-
-      <div class="hero-stats">
-        {
-          stats.map((s) => (
-            <div>
-              <div class="v">{s.value}</div>
-              <div class="l">{s.label}</div>
-            </div>
-          ))
-        }
+        <a class="btn" href="#contact">找我聊聊</a>
       </div>
     </div>
 
+    <!-- 字幕放在 .video-stage 里面：它和视频同宽，字幕才是真的居中 -->
     <div class="video-stage reveal">
-      <div class="phone">
-        <div class="phone-screen">
-          <video
-            id="hero-video"
-            src="/media/hero-demo.mp4"
-            poster="/media/hero-poster.jpg"
-            playsinline
-            preload="none"
-            controlslist="nodownload noplaybackrate"
-            disablepictureinpicture
-          ></video>
-          <button class="play-overlay" id="hero-play" type="button" aria-label="播放演示视频">
-            <span class="play-btn">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5.14v13.72L19 12 8 5.14Z"></path>
-              </svg>
-            </span>
-            <span class="play-label">播放演示 · 2 分钟</span>
-          </button>
+        <div class="phone">
+          <div class="phone-screen">
+            <video
+              id="hero-video"
+              src="/media/hero-demo.mp4"
+              poster="/media/hero-poster.jpg"
+              playsinline
+              preload="none"
+              controlslist="nodownload noplaybackrate"
+              disablepictureinpicture
+            ></video>
+            <button class="play-overlay" id="hero-play" type="button" aria-label="播放演示视频">
+              <span class="play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72L19 12 8 5.14Z"></path>
+                </svg>
+              </span>
+              <span class="play-label">播放演示 · 2 分钟</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p class="video-caption">别再逼自己「把需求想清楚」<br />—— 和 AI 协作的方法</p>
+      <p class="video-caption">别再逼自己「把需求想清楚」<br />—— 和 AI 协作的方法 · 2 分钟</p>
+    </div>
+  </div>
+
+  <!-- 三句话和数字名片从首屏下移，首屏只留「一句话 + 一个动作」 -->
+  <div class="wrap hero-belt reveal">
+    <ul class="hero-points">
+      {
+        heroPoints.map((t) => (
+          <li>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M3 8.5 6.2 12 13 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{t}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hero-stats">
+      {
+        stats.map((s) => (
+          <div>
+            <div class="v">{s.value}</div>
+            <div class="l">{s.label}</div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </header>

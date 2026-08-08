@@ -7,6 +7,8 @@
 
 **加一个作品** → 改 `src/data/projects.js`，往数组里加一项。不用改组件，
 卡片数量、Hero 里的「公开项目 / 在线 Demo」计数、star 徽章都会自动跟上。
+**加一个 skill** 同理，改 `src/data/skills.js`。两个文件的 `slug` 都会被
+`scripts/fetch-github.mjs` 拿去回填 star，改 slug 记得对得上仓库名。
 
 **绑自有域名** → `public/CNAME` 写域名 + `astro.config.mjs` 的 `site` 改成新域名，
 再去 GitHub `Settings → Pages → Custom domain` 填一遍并勾 Enforce HTTPS。
@@ -34,12 +36,33 @@ DNS 记录见 README。**别忘了 `site` 那行**，漏了会导致 og:image / 
 **5. 公众号头图是 2.35:1**
 `.post-cover` 的 aspect-ratio 别改成 16:9，会把标题两头裁掉。
 
+**6. `html { scroll-behavior: smooth }` 会让「后退恢复滚动位置」失效**
+症状是点完外链再回来，页面弹回最顶上。所以全局 smooth 已经去掉，
+锚点平滑改由 `Base.astro` 里的 click 委托做。**别为了图省事把它加回 CSS。**
+另外站外链接一律 `target="_blank" rel="noopener"` —— 压根不离开本页最省事。
+
+**7. 演示视频缩分辨率会糊，一定要保持原生尺寸**
+第一版把所有 gif 都缩到 960 宽 + crf 30，界面文字全糊了。
+正确做法见 README「演示视频怎么做」：不缩放、crf 20、preset veryslow。
+另外 **别用 gif** —— 同一段画面 mp4 能小 5–25 倍（y-line：11 MB → 406 KB）。
+
+**8. 「全部 Skills」不要指向 open-skills 仓库**
+read-anything / watch-anything / mindforge / codex-feishu-bridge 都是各自独立的仓库，
+open-skills 只是其中一个（里面装着 deep-clean）。「看全部」要指
+`github.com/heyuxuan0209?tab=repositories`。deep-clean 的链接也要直接落到
+`open-skills/tree/main/deep-clean`，别丢到仓库根让人自己找。
+`skills.js` 里的 `starRepo` 就是为此存在的：链接指子目录，取 star 得回仓库根。
+
 ## 不看会做错的约定
 
 **文章的真源是飞书表，不是 `articles.json`。**
 `articles.json` 由 `scripts/fetch-feishu.mjs` 覆写，手动往里加条目会在下次同步时被重排。
 要固定某篇的标题/日期，写 `title` / `date`（硬覆盖）；
 `titleHint` / `dateHint` 是飞书带来的兜底值，会被公众号页面上的真实值覆盖。
+
+**首页只放精选文章，全部在 `/writing` 归档页。**
+精选名单在 `src/data/featured-articles.js` 的 `pin`（写 URL，保持顺序），
+不足 6 篇用最新的自动补齐。**别把名单塞回 `articles.json`** —— 那个文件会被飞书同步覆写。
 
 **这几个生成物必须提交进 git**，别加进 `.gitignore`：
 `src/data/articles.generated.json`、`src/data/github.generated.json`、`public/covers/`。

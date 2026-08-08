@@ -88,6 +88,99 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
           card.style.setProperty('--my', `${ev.clientY - r.top}px`);
         });
       });
+
+      // 演示视频：进视野才下载并播放，滚走暂停 —— 首屏一个都不下
+      const demos = document.querySelectorAll('.demo video');
+      if (demos.length) {
+        const vio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const v = e.target;
+              if (e.isIntersecting) {
+                if (v.preload === 'none') {
+                  v.preload = 'auto';
+                  v.load();
+                }
+                v.play().catch(() => {});
+              } else {
+                v.pause();
+              }
+            }
+          },
+          { threshold: 0.35 }
+        );
+        demos.forEach((v) => vio.observe(v));
+      }
+
+      // 锚点高亮：桌面顶栏和手机吸底栏同步
+      const sections = [...document.querySelectorAll('main section[id], main header[id]')];
+      const navItems = [...document.querySelectorAll('.nav-links a, .tabbar a')];
+      if (sections.length && navItems.length) {
+        const sio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const hash = `#${e.target.id}`;
+              navItems.forEach((a) => a.classList.toggle('on', a.getAttribute('href').endsWith(hash)));
+            }
+          },
+          { rootMargin: '-45% 0px -50% 0px' }
+        );
+        sections.forEach((s) => sio.observe(s));
+      }
+
+      // 站内锚点平滑滚动。
+      // 不用 CSS 的 scroll-behavior:smooth —— 那会让浏览器「后退恢复滚动位置」失效，
+      // 表现就是点完外链再回来，页面弹回最顶上。
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest?.('a[href^="#"]');
+        if (!a) return;
+        const hash = a.getAttribute('href');
+        if (hash.length < 2) return;
+        const el = document.querySelector(hash);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', hash);
+      });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+
+      // 一键复制账号名（扫码只在电脑上管用，手机上复制去 App 里搜更快）
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        requestAnimationFrame(() => toast.classList.add('on'));
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('on');
+          setTimeout(() => (toast.hidden = true), 260);
+        }, 1800);
+      };
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`已复制：${text}`);
+          } catch {
+            showToast('复制失败，请手动选中');
+          }
+        });
+      });
+
+      // 公众号弹层
+      const wx = document.getElementById('wx-modal');
+      const openWx = () => wx && (wx.hidden = false);
+      const closeWx = () => wx && (wx.hidden = true);
+      document.querySelectorAll('[data-wx-open]').forEach((b) => b.addEventListener('click', openWx));
+      document.querySelectorAll('[data-wx-close]').forEach((b) => b.addEventListener('click', closeWx));
+      wx?.addEventListener('click', (e) => {
+        if (e.target === wx) closeWx();
+      });
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && closeWx());
     </script>
   </body>
 </html>

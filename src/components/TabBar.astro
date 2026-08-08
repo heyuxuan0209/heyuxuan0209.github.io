@@ -1,0 +1,26 @@
+---
+// 手机上的吸底锚点导航。
+// 改版前手机端顶栏只剩一个 GitHub 按钮，作品/写作/关注/联系全被隐藏了 ——
+// 整页一万多 px 只能硬滑，这是当时最严重的一个问题。
+const { anchorBase = '' } = Astro.props;
+const tabs = [
+  { href: '#work', label: '作品', d: 'M3 4h18v16H3z M3 10h18' },
+  { href: '#skills', label: 'Skills', d: 'M8 6 3 12l5 6 M16 6l5 6-5 6' },
+  { href: '#writing', label: '文章', d: 'M5 4h11l3 3v13H5z M9 11h6 M9 15h4' },
+  { href: '#about', label: '关于我', d: 'M12 4.6a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8 M4.5 20a7.5 7.5 0 0 1 15 0' },
+  { href: '#contact', label: '联系', d: 'M3 5h18v14H3z M3 7l9 6 9-6' },
+];
+---
+
+<nav class="tabbar" aria-label="移动端导航">
+  {
+    tabs.map((t) => (
+      <a href={`${anchorBase}${t.href}`} data-tab={t.href}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={t.d} />
+        </svg>
+        {t.label}
+      </a>
+    ))
+  }
+</nav>

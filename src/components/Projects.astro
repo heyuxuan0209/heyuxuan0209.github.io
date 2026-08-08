@@ -1,9 +1,7 @@
 ---
 import { projects } from '../data/projects.js';
 import { repoStars } from '../data/stats.js';
-
-const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
+import DemoMedia from './DemoMedia.astro';
 
 // star 数由 scripts/fetch-github.mjs 在 build 前实时拉取
 const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
@@ -16,7 +14,7 @@ const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
         <span class="eyebrow">Work</span>
         <h2 class="section-title">作品集</h2>
         <p class="section-sub">
-          {projects.length} 个公开项目 —— 从一个人的知识工作台，到给企业用的 Agent 工作流。全部 build in public，代码和踩坑都能看。
+          不用点进 GitHub 也能先看到东西长什么样。每个项目右边就是真实演示 —— 滚到就自动播。
         </p>
       </div>
       <a class="btn btn-sm" href="https://github.com/heyuxuan0209?tab=repositories" target="_blank" rel="noopener">
@@ -24,17 +22,18 @@ const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
       </a>
     </div>
 
-    <div class="proj-grid">
+    <div class="work-list">
       {
-        featured.map((p) => (
-          <article class="card card-featured reveal">
-            <div class="card-body">
-              <span class="kicker">★ {p.kicker}</span>
-              <h3 class="card-name">
-                {p.name}
-                <span class="card-zh">{p.zh}</span>
-                {starsOf(p.slug) > 0 && <span class="star">★ {starsOf(p.slug)}</span>}
-              </h3>
+        projects.map((p) => (
+          <article class={p.featured ? 'work card card-featured reveal' : 'work card reveal'}>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="card-name">{p.name}</h3>
+                {p.links.demo && <span class="badge badge-live">● {p.demoLabel ?? '在线 Demo'}</span>}
+                {p.kicker && <span class="badge">★ {p.kicker}</span>}
+                {starsOf(p.slug) > 0 && <span class="badge">★ {starsOf(p.slug)}</span>}
+              </div>
+              <div class="card-zh">{p.zh}</div>
               <p class="card-tagline">{p.tagline}</p>
               <p class="card-desc">{p.description}</p>
               <ul class="card-highlights">
@@ -48,60 +47,17 @@ const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
                   </a>
                 )}
                 <a class="btn btn-sm" href={p.links.repo} target="_blank" rel="noopener">
-                  查看源码 ↗
+                  {p.links.demo ? '源码' : '查看源码 ↗'}
                 </a>
-              </div>
-            </div>
-
-            <div class="card-visual">
-              <div class="flow">
-                <div class="flow-step">
-                  <span class="n">01</span>读到的<span class="desc">文章 / 播客 / 视频</span>
-                </div>
-                <div class="flow-arrow" />
-                <div class="flow-step">
-                  <span class="n">02</span>自己攒的<span class="desc">灵感 / 踩坑 / 纪要</span>
-                </div>
-                <div class="flow-arrow" />
-                <div class="flow-step">
-                  <span class="n">03</span>碰撞想明白<span class="desc">只有你能写</span>
-                </div>
-                <div class="flow-arrow" />
-                <div class="flow-step">
-                  <span class="n">04</span>写出来、发出去<span class="desc">复盘反哺</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-
-      {
-        rest.map((p) => (
-          <article class="card reveal">
-            <div class="card-body">
-              <h3 class="card-name">
-                {p.name}
-                <span class="card-zh">{p.zh}</span>
-                {starsOf(p.slug) > 0 && <span class="star">★ {starsOf(p.slug)}</span>}
-              </h3>
-              <p class="card-tagline">{p.tagline}</p>
-              <p class="card-desc">{p.description}</p>
-              <ul class="card-highlights">
-                {p.highlights?.map((h) => <li>{h}</li>)}
-              </ul>
-              <div class="tags">{p.tags?.map((t) => <span class="tag">{t}</span>)}</div>
-              <div class="card-actions">
-                {p.links.demo && (
-                  <a class="btn btn-primary btn-sm" href={p.links.demo} target="_blank" rel="noopener">
-                    {p.demoLabel ?? '在线 Demo'} ↗
+                {p.links.extra && (
+                  <a class="btn btn-sm" href={p.links.extra.href} target="_blank" rel="noopener">
+                    {p.links.extra.label} ↗
                   </a>
                 )}
-                <a class="btn btn-sm" href={p.links.repo} target="_blank" rel="noopener">
-                  源码 ↗
-                </a>
               </div>
             </div>
+
+            <DemoMedia media={p.media} href={p.links.demo ?? p.links.repo} />
           </article>
         ))
       }

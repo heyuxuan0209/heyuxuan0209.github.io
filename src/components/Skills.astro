@@ -1,0 +1,71 @@
+---
+import { skills } from '../data/skills.js';
+import { repoStars } from '../data/stats.js';
+import DemoMedia from './DemoMedia.astro';
+
+const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
+
+// 有演示的走大卡，没演示的走紧凑索引 —— 不给没素材的硬造空视频框
+const withDemo = skills.filter((s) => s.media?.video);
+const listed = skills.filter((s) => !s.media?.video);
+
+// 「全部」指向个人仓库列表，不是 open-skills ——
+// read-anything / watch-anything / mindforge / codex-feishu-bridge 都是各自独立的仓库
+const ALL = 'https://github.com/heyuxuan0209?tab=repositories';
+---
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Skills</span>
+        <h2 class="section-title">开源 Skills</h2>
+        <p class="section-sub">
+          每个 skill 都不是「设计」出来的，是被坑出来的。装上就能用，任何跑 shell 的 agent 都吃得下。
+        </p>
+      </div>
+      <a class="btn btn-sm" href={ALL} target="_blank" rel="noopener">在 GitHub 看全部 ↗</a>
+    </div>
+
+    <div class="skill-grid">
+      {
+        withDemo.map((s) => (
+          <a class="skill card reveal" href={s.repo} target="_blank" rel="noopener">
+            <DemoMedia media={{ ...s.media, label: '演示' }} compact />
+            <div class="skill-body">
+              <div class="skill-head">
+                <div>
+                  <h3 class="skill-name">{s.name}</h3>
+                  <div class="card-zh">{s.zh}</div>
+                </div>
+                {starsOf(s.slug) > 0 && <span class="star">★ {starsOf(s.slug)}</span>}
+              </div>
+              <p class="card-desc">{s.description}</p>
+              <span class="skill-go">查看仓库 →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="skill-list reveal">
+      <div class="skill-list-head">还有这些 · 没做演示，但一样能装</div>
+      {
+        listed.map((s) => (
+          <a class="skill-row" href={s.repo} target="_blank" rel="noopener">
+            <div class="skill-row-name">
+              <b>{s.name}</b>
+              <span>{s.zh}</span>
+            </div>
+            <div class="skill-row-desc">{s.description}</div>
+            {starsOf(s.slug) > 0 && <div class="star">★ {starsOf(s.slug)}</div>}
+            <div class="skill-row-arrow">→</div>
+          </a>
+        ))
+      }
+      <a class="skill-row skill-row-more" href={ALL} target="_blank" rel="noopener">
+        在 GitHub 看全部仓库 →
+      </a>
+    </div>
+  </div>
+</section>

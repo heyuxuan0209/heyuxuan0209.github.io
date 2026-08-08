@@ -34,7 +34,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* 不要 scroll-behavior:smooth —— 它会让浏览器的「后退恢复滚动位置」失效，
+     表现是点完外链再回来，页面弹回最顶上。锚点平滑改由 Base.astro 的 JS 处理。 */
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
 }
@@ -963,9 +964,14 @@ p {
   }
 }
 
+/* 手机上不要一行一张 —— 四张全宽二维码要占掉一千多 px，而手机根本扫不了自己的屏，
+   真正有用的是「长按识别」和卡片上的复制账号名，缩成两列就够。 */
 @media (max-width: 460px) {
-  .follow-grid {
-    grid-template-columns: 1fr;
+  .qr-card {
+    padding: 14px;
+  }
+  .qr-note {
+    display: none;
   }
 }
 
@@ -1041,5 +1047,661 @@ p {
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ============================================================
+   改版新增（2026-08-08）
+   作品集横排卡 + 演示位 / Skills 两层 / 关于我 / 归档页
+   手机吸底导航 / 公众号弹层 / 复制提示
+   ============================================================ */
+
+/* ---- hero：三句话和数字名片下移到独立的一条 ---- */
+.hero-belt {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(26px, 3vw, 34px);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- 通用：卡片上的小徽章 ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 181, 103, 0.3);
+  background: rgba(232, 181, 103, 0.1);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-live {
+  border-color: rgba(95, 214, 127, 0.3);
+  background: rgba(95, 214, 127, 0.1);
+  color: #7fe09b;
+}
+
+/* ---- 作品集：左文右演示 ---- */
+.work-list {
+  display: grid;
+  gap: 20px;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(22px, 3vw, 34px);
+  align-items: center;
+  padding: clamp(22px, 2.6vw, 30px);
+}
+
+.work-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.work-body > .card-zh {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---- 演示位 ---- */
+.demo {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0a0a0c;
+  aspect-ratio: 16 / 10;
+}
+
+/* 教程视频原始比例是 3024×2194，套 16:10 会把底部字幕裁掉半行 */
+.demo-tall {
+  aspect-ratio: 3024 / 2194;
+}
+
+.demo-compact {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.demo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: #e9e9ec;
+}
+
+/* skill 卡的 gif 顶部自带标题，标签挪到左下避让 */
+.demo-compact .demo-tag {
+  top: auto;
+  bottom: 10px;
+}
+
+.demo-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5f56;
+  animation: demo-blink 1.8s infinite;
+}
+
+@keyframes demo-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.demo-full {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  font-size: 11.5px;
+  color: #e9e9ec;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.work:hover .demo-full {
+  opacity: 1;
+}
+
+.demo-todo {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-style: dashed;
+  background: repeating-linear-gradient(45deg, #0b0b0e, #0b0b0e 12px, #0e0e12 12px, #0e0e12 24px);
+  color: var(--text-faint);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.demo-todo b {
+  display: block;
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+/* ---- Skills：上层大卡 + 下层紧凑索引 ---- */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.skill-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.skill-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.skill-go {
+  font-size: 12.5px;
+  color: var(--text-faint);
+  transition: color 0.2s var(--ease);
+}
+
+.skill:hover .skill-go {
+  color: var(--gold);
+}
+
+.skill-list {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.skill-list-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+.skill-list-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(190px, auto) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.skill-row:last-child {
+  border-bottom: 0;
+}
+
+.skill-row:hover {
+  background: var(--panel-hover);
+  padding-left: 26px;
+}
+
+.skill-row-name b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.skill-row-name span {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.skill-row-desc {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.skill-row-arrow {
+  color: var(--text-faint);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.skill-row:hover .skill-row-arrow {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+
+.skill-row-more {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.skill-row-more:hover {
+  color: var(--gold);
+  padding-left: 22px;
+}
+
+/* ---- 写作：全部文章入口 ---- */
+.writing-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.inline-link {
+  color: var(--gold);
+  border-bottom: 1px solid rgba(232, 181, 103, 0.4);
+}
+
+/* ---- 关于我 ---- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.about-bio p {
+  color: var(--text-dim);
+  line-height: 1.9;
+  font-size: 15.5px;
+}
+
+.about-bio p + p {
+  margin-top: 14px;
+}
+
+.about-bio mark {
+  background: rgba(232, 181, 103, 0.12);
+  color: var(--gold-soft);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.about-exp {
+  display: grid;
+  gap: 10px;
+}
+
+.exp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  transition: border-color 0.2s var(--ease);
+}
+
+.exp-row:hover {
+  border-color: rgba(232, 181, 103, 0.35);
+}
+
+.exp-row b {
+  font-size: 15px;
+}
+
+.exp-row p {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.exp-row i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ---- 关注：复制账号名 ---- */
+.qr-copy {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ---- 归档页 ---- */
+.archive-group + .archive-group {
+  margin-top: 44px;
+}
+
+.archive-month {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.archive-row:hover {
+  background: var(--panel-hover);
+  padding-left: 18px;
+}
+
+.archive-day {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.archive-text b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.archive-text span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.archive-arrow {
+  color: var(--text-faint);
+  transition: color 0.2s var(--ease);
+}
+
+.archive-row:hover .archive-arrow {
+  color: var(--gold);
+}
+
+/* ---- 手机吸底锚点导航 ---- */
+.tabbar {
+  display: none;
+}
+
+/* ---- 公众号弹层 + 复制提示 ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #111116;
+  text-align: center;
+}
+
+.modal-box h3 {
+  font-size: 19px;
+}
+
+.modal-box img {
+  width: 190px;
+  margin: 18px auto 0;
+  border-radius: var(--radius-sm);
+  height: auto;
+}
+
+.modal-hint {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.modal-hint b {
+  color: var(--gold-soft);
+}
+
+.modal-acts {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.modal-x {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-x:hover {
+  color: var(--text);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  z-index: 110;
+  transform: translate(-50%, 20px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  pointer-events: none;
+}
+
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* ---- 导航高亮 ---- */
+.nav-links a.on {
+  color: var(--text);
+  background: var(--panel-hover);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1000px) {
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px 14px;
+  }
+  .skill-row-desc {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .work {
+    grid-template-columns: 1fr;
+  }
+  /* 演示放到文字上面 —— 手机上先看到东西动，才有兴趣读下去 */
+  .work .demo {
+    order: -1;
+  }
+  /* 手机上不堆细节：亮点列表折进 GitHub，正文压到 3 行 */
+  .work .card-highlights {
+    display: none;
+  }
+  .work .card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .demo-full {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .archive-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+}
+
+/* 手机吸底导航：改版前手机端只剩一个 GitHub 按钮，整页只能硬滑 */
+@media (max-width: 860px) {
+  body {
+    padding-bottom: 74px;
+  }
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(10, 10, 13, 0.93);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+  .tabbar a {
+    flex: 1;
+    text-align: center;
+    padding: 6px 2px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-faint);
+    transition: color 0.18s var(--ease), background 0.18s var(--ease);
+  }
+  .tabbar a svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    margin: 0 auto 3px;
+  }
+  .tabbar a.on {
+    color: var(--gold);
+    background: rgba(232, 181, 103, 0.12);
+  }
+  .toast {
+    bottom: 92px;
   }
 }
