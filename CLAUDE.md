@@ -76,6 +76,21 @@ open-skills 只是其中一个（里面装着 deep-clean）。「看全部」要
 用的是只读专用应用（只有读知识空间 + 读多维表格），不是 knowledge-workbench 那把全权限主应用 ——
 别为了省事换回去。
 
+## 演示视频的源素材在哪（不在本仓库）
+
+`public/media/*.mp4` 是压好的成品。要重做得回源头找，**这些路径在本仓库里看不出来**：
+
+| 卡片 | 源素材 |
+| --- | --- |
+| knowledge-workbench | `~/Documents/项目/writing/events/飞书DemoDay/2026-08-06-第6期/教程视频/成片/单段/demoA·B·C-完整版-v1.mp4`（三段各截 8s 拼成飞轮三步） |
+| read-anything | 仓库自带 `assets/demo.gif`（GitHub 上取） |
+| watch-anything | 仓库自带 `assets/demo.gif`，本地在 `~/Documents/项目/watch-anything/assets/` |
+| y-line | 仓库自带 `assets/y-line-walkthrough.gif` |
+| mall / lawyer-ai | 没有现成素材，是用 playwright 跑真交互录的（点「进入商场工作台」/「开始咨询」再录屏） |
+
+同目录的 `教程视频/宣发素材/` 里还有 `两个skill介绍.gif`、`踩坑短视频-成片.mp4` 等，
+以后要给别的卡片补演示可以先去那儿翻。
+
 ## 相关仓库
 
 `heyuxuan0209/heyuxuan0209` 是 GitHub 个人主页的 profile README。
