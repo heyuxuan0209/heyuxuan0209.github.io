@@ -1705,3 +1705,105 @@ p {
     bottom: 92px;
   }
 }
+
+/* ---- 归档页：年份跳转条（跨年后才出现，见 writing.astro） ---- */
+.year-nav {
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -20px 0 36px;
+  padding: 12px 0;
+  background: rgba(8, 8, 10, 0.86);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+
+.year-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-dim);
+  transition: all 0.2s var(--ease);
+}
+
+.year-nav a span {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-faint);
+}
+
+.year-nav a:hover {
+  color: var(--text);
+  border-color: rgba(232, 181, 103, 0.35);
+}
+
+.year-nav a.on {
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  border-color: transparent;
+}
+
+.year-nav a.on span {
+  background: rgba(8, 8, 10, 0.16);
+  color: var(--ink);
+}
+
+/* 跳转目标是这个 section，让位给顶栏(64) + 年份条(约 57) —— scroll-margin 加在
+   里面的标题上没用，锚点跳的是外层 */
+.archive-year {
+  scroll-margin-top: 132px;
+}
+
+.archive-year + .archive-year {
+  margin-top: 56px;
+}
+
+.archive-year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.archive-year-title span {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.archive-year-title + .archive-group {
+  margin-top: 22px;
+}
+
+@media (max-width: 860px) {
+  .year-nav {
+    top: 0;
+    margin: -12px 0 28px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .year-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .year-nav a {
+    flex: none;
+  }
+  .archive-year {
+    scroll-margin-top: 76px;
+  }
+}

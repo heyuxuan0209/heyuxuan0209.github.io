@@ -7,17 +7,34 @@ import TabBar from '../components/TabBar.astro';
 import { site } from '../data/site.js';
 import generated from '../data/articles.generated.json';
 
-// 归档页：全部文章按月分组。不放封面 —— 加载快，也让人一眼扫完标题。
+// 归档页：全部文章按「年 → 月」分组。不放封面 —— 加载快，也让人一眼扫完标题。
+//
+// 年份跳转条只在跨年之后才出现（见下面的 showYearNav）。
+// 第一篇是 2026-07，所以 2027 年发出第一篇时它会自己亮起来，在那之前一根光秃秃的
+// 「2026」没有任何意义，不如不占地方。
+// 有意不做分页：全部留在一页对 SEO 更好，真到几百篇再考虑拆 /writing/<year>/。
 const all = (generated ?? []).filter((a) => a.title);
-const groups = [];
+
+const years = [];
 for (const a of all) {
-  const key = (a.date || '').slice(0, 7) || '未标日期';
-  const last = groups.at(-1);
-  if (last && last.key === key) last.items.push(a);
-  else groups.push({ key, items: [a] });
+  const y = (a.date || '').slice(0, 4) || '未标日期';
+  const m = (a.date || '').slice(0, 7) || '未标日期';
+  let year = years.at(-1);
+  if (!year || year.key !== y) {
+    year = { key: y, months: [] };
+    years.push(year);
+  }
+  const last = year.months.at(-1);
+  if (last && last.key === m) last.items.push(a);
+  else year.months.push({ key: m, items: [a] });
 }
-const label = (k) => (k === '未标日期' ? k : `${k.slice(0, 4)} 年 ${Number(k.slice(5, 7))} 月`);
+
+const showYearNav = years.filter((y) => y.key !== '未标日期').length > 1;
+const monthLabel = (k) => (k === '未标日期' ? k : `${Number(k.slice(5, 7))} 月`);
+const yearLabel = (k) => (k === '未标日期' ? k : `${k} 年`);
+const countOf = (y) => y.months.reduce((n, m) => n + m.items.length, 0);
 const day = (d) => (d ? d.slice(8, 10) : '--');
+
 const title = `写作归档 · ${site.name}`;
 const description = `${site.name}的全部长文，首发公众号「${site.wechatAccount}」。项目复盘、方法论、踩坑记录。`;
 ---
@@ -40,22 +57,47 @@ const description = `${site.name}的全部长文，首发公众号「${site.wech
         </div>
 
         {
-          groups.map((g) => (
-            <div class="archive-group reveal">
-              <h2 class="archive-month">{label(g.key)}</h2>
-              <div class="archive-list">
-                {g.items.map((a) => (
-                  <a class="archive-row" href={a.url} target="_blank" rel="noopener">
-                    <span class="archive-day">{day(a.date)}</span>
-                    <span class="archive-text">
-                      <b>{a.title}</b>
-                      {a.summary && <span>{a.summary}</span>}
-                    </span>
-                    <span class="archive-arrow">↗</span>
-                  </a>
-                ))}
-              </div>
-            </div>
+          showYearNav && (
+            <nav class="year-nav" aria-label="按年份跳转">
+              {years.map((y) => (
+                <a href={`#y${y.key}`} data-year={`y${y.key}`}>
+                  {yearLabel(y.key)}
+                  <span>{countOf(y)}</span>
+                </a>
+              ))}
+            </nav>
+          )
+        }
+
+        {
+          years.map((y) => (
+            <section class="archive-year" id={`y${y.key}`}>
+              {showYearNav && (
+                <h2 class="archive-year-title">
+                  {yearLabel(y.key)}
+                  <span>{countOf(y)} 篇</span>
+                </h2>
+              )}
+              {y.months.map((g) => (
+                <div class="archive-group reveal">
+                  <h3 class="archive-month">
+                    {showYearNav ? monthLabel(g.key) : `${g.key.slice(0, 4)} 年 ${monthLabel(g.key)}`}
+                  </h3>
+                  <div class="archive-list">
+                    {g.items.map((a) => (
+                      <a class="archive-row" href={a.url} target="_blank" rel="noopener">
+                        <span class="archive-day">{day(a.date)}</span>
+                        <span class="archive-text">
+                          <b>{a.title}</b>
+                          {a.summary && <span>{a.summary}</span>}
+                        </span>
+                        <span class="archive-arrow">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
           ))
         }
 
@@ -69,3 +111,21 @@ const description = `${site.name}的全部长文，首发公众号「${site.wech
   <TabBar anchorBase="/" />
   <WechatModal />
 </Base>
+
+<script>
+  // 滚到哪一年，年份条就高亮哪一个
+  const nav = document.querySelector('.year-nav');
+  if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.classList.toggle('on', a.dataset.year === e.target.id));
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    document.querySelectorAll('.archive-year').forEach((s) => io.observe(s));
+  }
+</script>
