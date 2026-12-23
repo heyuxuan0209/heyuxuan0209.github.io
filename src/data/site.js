@@ -3,11 +3,11 @@ export const site = {
   name: '杰西卡',
   nameEn: 'Jessica',
   title: '杰西卡 · 把复杂决策做成 AI 工作台',
-  role: '独立 AI 产品人 · 前 AI 公司产品负责人 · Build in Public',
+  role: '独立 AI 产品人 · 前头部 AI 公司产品负责人 · Build in Public',
   tagline: 'build in public',
   pitch: '把复杂决策，做成每天真的在用的 AI 工作台',
   description:
-    '杰西卡，独立 AI 产品人 / 前 AI 公司产品负责人。把复杂决策做成每天真的在用的 AI 工作台，公开记录项目与踩坑。',
+    '杰西卡，独立 AI 产品人 / 前头部 AI 公司产品负责人。把复杂决策做成每天真的在用的 AI 工作台，公开记录项目与踩坑。',
   url: 'https://heyuxuan0209.github.io',
   github: 'https://github.com/heyuxuan0209',
   githubUser: 'heyuxuan0209',
@@ -22,8 +22,8 @@ export const services = [
     num: '01',
     label: '行业决策 Agent',
     title: '行业决策 Agent',
-    line: '把资深专家的经营与咨询判断，拆成可复用、可追踪的 AI 决策链路，而不只是套壳聊天。',
-    engage: '正在探索：零售经营 / 法律咨询 / 复杂决策场景',
+    line: '把资深专家在复杂业务里的经验判断，拆成可复用、可追踪的 AI 决策链路——覆盖零售经营、法律咨询与金融投资策略。',
+    engage: '正在深耕：商场经营 / 法律咨询 / 金融投资决策工作台',
     color: '#b8341e',
     ink: '#fff8ee',
     proof: [
@@ -37,7 +37,7 @@ export const services = [
     label: '个人 AI 工作台 & 开源工具',
     title: '个人 AI 工作台 & 开源工具',
     line: '用 AI 吃掉信息采集、整理、分析里的杂活，把判断和表达留给人，顺手把好用的模块开源出来。',
-    engage: '日常自用：内容飞轮 / 音视频精读 / 个人量化探索',
+    engage: '日常自用：内容创作飞轮 / 音视频精读 / 飞书 Agent 桥接',
     color: '#2a48c9',
     ink: '#f3f4ff',
     proof: [
@@ -61,7 +61,7 @@ export const services = [
   },
 ];
 
-// 首屏右侧「作品墙」贴纸（桌面端定位拼贴 + 移动端横向滑动条）
+// 首屏右侧「作品墙」贴纸（桌面端 2-1-2 错落拼贴 + 移动端横向滑动条）
 export const workWall = [
   {
     src: '/media/knowledge-workbench-poster.jpg',
@@ -81,7 +81,7 @@ export const workWall = [
     href: '#case-mall-operation-system',
     tags: ['agent'],
     x: 83,
-    y: 12,
+    y: 14,
     w: 14,
     r: -4,
   },
@@ -91,21 +91,10 @@ export const workWall = [
     cap: 'Lawyer-AI',
     href: '#case-lawyer-ai',
     tags: ['agent'],
-    x: 70,
-    y: 40,
-    w: 13,
+    x: 73,
+    y: 39,
+    w: 14.5,
     r: -2,
-  },
-  {
-    src: '/media/y-line-poster.jpg',
-    alt: '人字纪方案漫游首屏',
-    cap: '人字纪',
-    href: '#case-y-line',
-    tags: ['agent', 'public'],
-    x: 86,
-    y: 44,
-    w: 12,
-    r: 5,
   },
   {
     src: '/media/read-anything-poster.jpg',
@@ -114,8 +103,8 @@ export const workWall = [
     href: '#skills',
     tags: ['workbench', 'public'],
     x: 66,
-    y: 70,
-    w: 12,
+    y: 68,
+    w: 13,
     r: 4,
   },
   {
@@ -125,8 +114,8 @@ export const workWall = [
     href: '#skills',
     tags: ['workbench', 'public'],
     x: 82,
-    y: 74,
-    w: 11.5,
+    y: 71,
+    w: 12.5,
     r: -5,
   },
 ];
@@ -178,10 +167,10 @@ export const socials = [
   },
   {
     key: 'xiaohongshu',
-    name: '小红书',
-    handle: '杰西卡 · 111013749',
+    name: '小红书 · 111013749',
+    handle: '杰西卡聊AI',
     copy: { value: '111013749', label: '复制小红书号' },
-    note: '为你精读海内外一线 AI builder 的一手观察',
+    note: '为你精读海内外一线 AI builder 的一手观察，分享一手实战经验',
     qr: '/qr/xiaohongshu.jpg',
     accent: '#ff2e4d',
   },

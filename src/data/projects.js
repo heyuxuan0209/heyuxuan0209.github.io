@@ -72,29 +72,4 @@ export const projects = [
       cta: '自己点点看',
     },
   },
-  {
-    slug: 'y-line',
-    name: '人字纪 · The Y-Line',
-    zh: '百年京张 AI 创新带 · 正式参赛方案',
-    tagline: '全球首次把 43.6 km² 真实城市设计开放给 AI Agent —— 我和 Claude Code 一起投的标',
-    description:
-      '1909 年詹天佑在青龙桥画下「人」字形铁路，而「人」字分叉与 git branch 是同一个图形。方案用 city-as-repo 把城市治理写成仓库：城市 issue → 全球 PR → 人类评审 → 每年九月 Merge Day 鸣钟合并。',
-    highlights: [
-      '9 层 GeoJSON + 复算指标 + 1.6 万字报告 + A3/A0 图纸，自检四关全 PASS',
-      '已作为 PR #280 正式提交到 open-city-ai/haidian',
-    ],
-    tags: ['城市设计', 'Claude Code', 'GeoJSON', '开源征集'],
-    links: {
-      demo: 'https://heyuxuan0209.github.io/y-line/',
-      repo: 'https://github.com/heyuxuan0209/y-line',
-      extra: { label: '正式 PR', href: 'https://github.com/open-city-ai/haidian/pull/280' },
-    },
-    demoLabel: '在线漫游',
-    media: {
-      video: '/media/y-line.mp4',
-      poster: '/media/y-line-poster.jpg',
-      label: '方案漫游',
-      cta: '自己走一遍',
-    },
-  },
 ];
