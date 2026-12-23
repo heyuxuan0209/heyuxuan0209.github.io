@@ -26,6 +26,7 @@ export const services = [
     engage: '正在深耕：商场经营 / 法律咨询 / 投资策略',
     color: '#b8341e',
     ink: '#fff8ee',
+    proofLabel: '代表作',
     proof: [
       { name: '商场经营 Agent', href: '#case-mall-operation-system' },
       { name: '法律 AI 咨询助手', href: '#case-lawyer-ai' },
@@ -36,10 +37,11 @@ export const services = [
     num: '02',
     label: '个人 AI 工作台 & 开源工具',
     title: '个人 AI 工作台 & 开源工具',
-    line: '用 AI 吃掉信息采集、整理、分析里的杂活，把判断和表达留给人，顺手把好用的模块开源出来。',
+    line: '用 AI 吃掉信息采集、整理、分析里的杂活，把判断和表达留给人，顺手把好用的模块开源。',
     engage: '日常自用：内容创作飞轮 / 音视频精读 / 个人 AI 助手矩阵（会议 · 复盘 · 知识 · 投资推送）',
     color: '#2a48c9',
     ink: '#f3f4ff',
+    proofLabel: '代表作',
     proof: [
       { name: '知识工作台', href: '#case-knowledge-workbench' },
       { name: '开源 Skills', href: '#skills' },
@@ -50,10 +52,11 @@ export const services = [
     num: '03',
     label: 'Build in Public · 实战方法论',
     title: 'Build in Public · 实战方法论',
-    line: '定期公开拆解正在做的项目，把真实做法、踩坑过程记录下来。',
+    line: '定期公开拆解正在做的项目，把真实做法、踩坑过程记录下来，也顺手沉淀成可复用的文章与工具。',
     engage: '持续输出：公众号长文 / 小红书 / 实战录屏',
     color: '#f4c84a',
     ink: '#1b1a17',
+    proofLabel: '直达',
     proof: [
       { name: '精选内容', href: '#writing' },
       { name: '全部归档', href: '/writing/' },

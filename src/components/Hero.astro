@@ -46,7 +46,7 @@ const burstPoints = Array.from({ length: 40 }, (_, i) => {
               </a>
               <div class="peek" role="tooltip">
                 <p>{s.line}</p>
-                <p class="peek-proof">代表作：{s.proof.map((p) => p.name).join(' · ')}</p>
+                <p class="peek-proof">{s.proofLabel || '代表作'}：{s.proof.map((p) => p.name).join(' · ')}</p>
               </div>
             </li>
           ))
