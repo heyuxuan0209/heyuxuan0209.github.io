@@ -1162,14 +1162,14 @@ a {
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  padding-left: 4px;
-  background: var(--red);
+  width: 44px;
+  height: 44px;
+  padding-left: 3px;
+  background: #b8341ee6;
   color: #fff8ee;
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
-  font-size: 1.15rem;
+  font-size: 1rem;
   transition: transform 0.2s, background 0.2s;
 }
 
@@ -1424,7 +1424,7 @@ a {
 
 .contact-line {
   margin: 20px 0 0;
-  max-width: 36em;
+  max-width: none;
   font-size: var(--f-mid);
   line-height: 1.7;
 }
