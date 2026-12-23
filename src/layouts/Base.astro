@@ -17,7 +17,14 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#efeadf" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- 有 JS 才开启进场动画；没有 JS 时内容默认可见 -->
     <script is:inline>
@@ -50,6 +57,7 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
     />
   </head>
   <body>
+    <div class="frame" aria-hidden="true"></div>
     <slot />
 
     <script>
@@ -69,27 +77,16 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
             }
           }
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
       );
       const revealables = document.querySelectorAll('.reveal');
       revealables.forEach((el, i) => {
-        el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+        el.style.transitionDelay = `${Math.min(i % 5, 4) * 55}ms`;
         io.observe(el);
       });
+      setTimeout(() => revealables.forEach((el) => el.classList.add('in')), 2500);
 
-      // 兜底：任何原因导致观察器没触发，3 秒后强制显示，绝不让内容永远消失
-      setTimeout(() => revealables.forEach((el) => el.classList.add('in')), 3000);
-
-      // 卡片光标跟随高光
-      document.querySelectorAll('.card').forEach((card) => {
-        card.addEventListener('pointermove', (ev) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
-          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
-        });
-      });
-
-      // 演示视频：进视野才下载并播放，滚走暂停 —— 首屏一个都不下
+      // 演示视频：进视野才下载并自动播放，滚走暂停
       const demos = document.querySelectorAll('.demo video');
       if (demos.length) {
         const vio = new IntersectionObserver(
@@ -107,7 +104,7 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
               }
             }
           },
-          { threshold: 0.35 }
+          { threshold: 0.3 }
         );
         demos.forEach((v) => vio.observe(v));
       }
@@ -121,22 +118,20 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
             for (const e of entries) {
               if (!e.isIntersecting) continue;
               const hash = `#${e.target.id}`;
-              navItems.forEach((a) => a.classList.toggle('on', a.getAttribute('href').endsWith(hash)));
+              navItems.forEach((a) => a.classList.toggle('on', a.getAttribute('href')?.endsWith(hash)));
             }
           },
-          { rootMargin: '-45% 0px -50% 0px' }
+          { rootMargin: '-40% 0px -52% 0px' }
         );
         sections.forEach((s) => sio.observe(s));
       }
 
-      // 站内锚点平滑滚动。
-      // 不用 CSS 的 scroll-behavior:smooth —— 那会让浏览器「后退恢复滚动位置」失效，
-      // 表现就是点完外链再回来，页面弹回最顶上。
+      // 站内锚点平滑滚动（不用 CSS scroll-behavior: smooth，保证浏览器后退恢复滚动位置）
       document.addEventListener('click', (e) => {
         const a = e.target.closest?.('a[href^="#"]');
         if (!a) return;
         const hash = a.getAttribute('href');
-        if (hash.length < 2) return;
+        if (!hash || hash.length < 2) return;
         const el = document.querySelector(hash);
         if (!el) return;
         e.preventDefault();
@@ -145,7 +140,7 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
       });
       if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
-      // 一键复制账号名（扫码只在电脑上管用，手机上复制去 App 里搜更快）
+      // 一键复制 + Toast
       const toast = document.getElementById('toast');
       let toastTimer;
       const showToast = (msg) => {
@@ -162,6 +157,7 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
       document.querySelectorAll('[data-copy]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const text = btn.dataset.copy;
+          if (!text) return;
           try {
             await navigator.clipboard.writeText(text);
             showToast(`已复制：${text}`);
@@ -180,7 +176,41 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
       wx?.addEventListener('click', (e) => {
         if (e.target === wx) closeWx();
       });
-      document.addEventListener('keydown', (e) => e.key === 'Escape' && closeWx());
+
+      // 2 分钟理念演示视频弹层
+      const vModal = document.getElementById('video-modal');
+      const vPlayer = document.getElementById('modal-hero-video');
+      const openVideo = () => {
+        if (!vModal) return;
+        vModal.hidden = false;
+        if (vPlayer) {
+          if (vPlayer.preload === 'none') {
+            vPlayer.preload = 'auto';
+            vPlayer.load();
+          }
+          vPlayer.play().catch(() => {});
+        }
+      };
+      const closeVideo = () => {
+        if (!vModal) return;
+        vModal.hidden = true;
+        if (vPlayer) {
+          vPlayer.pause();
+          vPlayer.currentTime = 0;
+        }
+      };
+      document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', openVideo));
+      document.querySelectorAll('[data-video-close]').forEach((b) => b.addEventListener('click', closeVideo));
+      vModal?.addEventListener('click', (e) => {
+        if (e.target === vModal) closeVideo();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeWx();
+          closeVideo();
+        }
+      });
     </script>
   </body>
 </html>

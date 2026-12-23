@@ -3,64 +3,103 @@ import { projects } from '../data/projects.js';
 import { repoStars } from '../data/stats.js';
 import DemoMedia from './DemoMedia.astro';
 
-// star 数由 scripts/fetch-github.mjs 在 build 前实时拉取
 const starsOf = (slug) => repoStars[slug]?.stars ?? 0;
+const flagship = projects.find((p) => p.featured) ?? projects[0];
+const others = projects.filter((p) => p.slug !== flagship?.slug);
+const tilts = ['-1.1deg', '1.1deg', '-0.9deg', '0.9deg'];
 ---
 
 <section class="section" id="work">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">Work</span>
-        <h2 class="section-title">作品集</h2>
-        <p class="section-sub">
-          不用点进 GitHub 也能先看到东西长什么样。每个项目右边就是真实演示 —— 滚到就自动播。
-        </p>
-      </div>
-      <a class="btn btn-sm" href="https://github.com/heyuxuan0209?tab=repositories" target="_blank" rel="noopener">
-        全部仓库 ↗
-      </a>
+  <div class="sec-head reveal">
+    <div>
+      <h2 class="h2">作品</h2>
+      <p class="sec-sub">不用点进 GitHub 也能先看到东西长什么样。每个项目自带真实录屏，滚到视野自动播放。</p>
     </div>
+    <a class="link" href="https://github.com/heyuxuan0209?tab=repositories" target="_blank" rel="noopener">
+      全部仓库 ↗
+    </a>
+  </div>
 
-    <div class="work-list">
-      {
-        projects.map((p) => (
-          <article class={p.featured ? 'work card card-featured reveal' : 'work card reveal'}>
-            <div class="work-body">
-              <div class="work-head">
-                <h3 class="card-name">{p.name}</h3>
-                {p.links.demo && <span class="badge badge-live">● {p.demoLabel ?? '在线 Demo'}</span>}
-                {p.kicker && <span class="badge">★ {p.kicker}</span>}
-                {starsOf(p.slug) > 0 && <span class="badge">★ {starsOf(p.slug)}</span>}
-              </div>
-              <div class="card-zh">{p.zh}</div>
-              <p class="card-tagline">{p.tagline}</p>
-              <p class="card-desc">{p.description}</p>
-              <ul class="card-highlights">
-                {p.highlights?.map((h) => <li>{h}</li>)}
-              </ul>
-              <div class="tags">{p.tags?.map((t) => <span class="tag">{t}</span>)}</div>
-              <div class="card-actions">
-                {p.links.demo && (
-                  <a class="btn btn-primary btn-sm" href={p.links.demo} target="_blank" rel="noopener">
-                    {p.demoLabel ?? '在线 Demo'} ↗
-                  </a>
-                )}
-                <a class="btn btn-sm" href={p.links.repo} target="_blank" rel="noopener">
-                  {p.links.demo ? '源码' : '查看源码 ↗'}
-                </a>
-                {p.links.extra && (
-                  <a class="btn btn-sm" href={p.links.extra.href} target="_blank" rel="noopener">
-                    {p.links.extra.label} ↗
-                  </a>
-                )}
-              </div>
-            </div>
+  {
+    flagship && (
+      <article class="block lead reveal" id={`case-${flagship.slug}`}>
+        <div class="lead-media">
+          <span class="tape tape-lg" aria-hidden="true" />
+          <DemoMedia media={flagship.media} href={flagship.links.demo ?? flagship.links.repo} />
+        </div>
 
+        <div class="lead-body">
+          <div class="case-meta">
+            <p class="en">
+              {flagship.name}
+              {flagship.kicker && ` · ${flagship.kicker}`}
+            </p>
+            {starsOf(flagship.slug) > 0 && <span class="star-pill">★ {starsOf(flagship.slug)}</span>}
+          </div>
+          <h3>{flagship.zh}</h3>
+          <p class="result">{flagship.tagline}</p>
+          <p class="body">{flagship.description}</p>
+          <ul class="points">
+            {flagship.highlights?.map((h) => <li>{h}</li>)}
+          </ul>
+          <div class="tags">{flagship.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+          <div class="btns">
+            {flagship.links.demo && (
+              <a class="btn btn-red" href={flagship.links.demo} target="_blank" rel="noopener">
+                {flagship.demoLabel ?? '打开 Demo'} ↗
+              </a>
+            )}
+            <a class="btn btn-ink" href={flagship.links.repo} target="_blank" rel="noopener">
+              查看源码 ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  <div class="cases">
+    {
+      others.map((p, i) => (
+        <article
+          id={`case-${p.slug}`}
+          class={`case reveal${i % 2 === 1 ? ' flip' : ''}`}
+        >
+          <div class="case-media" style={`--r:${tilts[i % tilts.length]}`}>
             <DemoMedia media={p.media} href={p.links.demo ?? p.links.repo} />
-          </article>
-        ))
-      }
-    </div>
+          </div>
+
+          <div class="case-body">
+            <div class="case-meta">
+              <p class="en">{p.name}</p>
+              {p.links.demo && <span class="live-pill">● 可在线体验</span>}
+              {starsOf(p.slug) > 0 && <span class="star-pill">★ {starsOf(p.slug)}</span>}
+            </div>
+            <h3>{p.zh}</h3>
+            <p class="result">{p.tagline}</p>
+            <p class="body">{p.description}</p>
+            <ul class="points">
+              {p.highlights?.map((h) => <li>{h}</li>)}
+            </ul>
+            <div class="tags">{p.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+            <div class="btns">
+              {p.links.demo && (
+                <a class="btn btn-red" href={p.links.demo} target="_blank" rel="noopener">
+                  {p.demoLabel ?? '打开 Demo'} ↗
+                </a>
+              )}
+              <a class="btn" href={p.links.repo} target="_blank" rel="noopener">
+                {p.links.demo ? '源码' : '查看源码 ↗'}
+              </a>
+              {p.links.extra && (
+                <a class="btn" href={p.links.extra.href} target="_blank" rel="noopener">
+                  {p.links.extra.label} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))
+    }
   </div>
 </section>

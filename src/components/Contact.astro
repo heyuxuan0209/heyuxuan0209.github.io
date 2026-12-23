@@ -1,20 +1,60 @@
 ---
-import { site } from '../data/site.js';
+import { site, socials } from '../data/site.js';
+const year = new Date().getFullYear();
 ---
 
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <span class="eyebrow">Contact</span>
-      <h2 style="margin-top:14px">聊聊 AI 怎么真的落进业务里</h2>
-      <p>
-        找我聊：AI 产品 0→1、Agent 工作流落地、企业内部 AI 提效，或者只是想交换踩坑经验 —— 都欢迎。
+<section class="contact" id="contact">
+  <div class="contact-in">
+    <div class="reveal">
+      <h2 class="contact-title">聊聊 AI 怎么真的落进业务里</h2>
+      <p class="contact-line">
+        AI 产品 0→1、Agent 工作流落地、企业内部 AI 提效，或者只是想交换踩坑经验，都欢迎。
       </p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href={`mailto:${site.email}`}>发邮件</a>
-        <button class="btn" type="button" data-wx-open>加公众号 / 小红书</button>
-        <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
+
+      <div class="btns">
+        <a class="btn btn-paper" href={`mailto:${site.email}`}>发邮件</a>
+        <button class="btn btn-ghost" type="button" data-copy={site.email}>复制邮箱</button>
+        <button class="btn btn-ghost" type="button" data-wx-open>订阅公众号</button>
+        <a class="btn btn-ghost" href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
+
+    <ul class="qrs" aria-label="关注与联系渠道">
+      {
+        socials.map((s) => (
+          <li class="qr reveal">
+            <img
+              src={s.qr}
+              alt={`${s.name}二维码`}
+              width="176"
+              height="176"
+              loading="lazy"
+              decoding="async"
+              style={s.qrBg ? `background:${s.qrBg}` : undefined}
+            />
+            <div class="qr-info">
+              <p class="qr-name">{s.name}</p>
+              <p class="qr-id">{s.handle}</p>
+              <p class="qr-note">{s.note}</p>
+              {s.copy && (
+                <button class="qr-copy" type="button" data-copy={s.copy.value}>
+                  复制
+                </button>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
+
+  <footer class="foot">
+    <span>© {year} {site.name} · {site.tagline}</span>
+    <span>
+      Astro 静态站 · GitHub Pages ·
+      <a href={`${site.github}/${site.githubUser}.github.io`} target="_blank" rel="noopener">
+        本站源码 ↗
+      </a>
+    </span>
+  </footer>
 </section>

@@ -1,0 +1,39 @@
+---
+import { services } from '../data/site.js';
+---
+
+<section class="section" id="services">
+  <div class="sec-head reveal">
+    <h2 class="h2">我能帮你做什么</h2>
+    <a class="link" href="#contact">聊聊具体场景 ↗</a>
+  </div>
+
+  <div class="svc-grid">
+    {
+      services.map((s) => (
+        <article
+          id={`svc-${s.id}`}
+          class="block svc reveal"
+          style={`background:${s.color};color:${s.ink}`}
+        >
+          <span class="outline num" aria-hidden="true">{s.num}</span>
+          <h3>{s.title}</h3>
+          <p>{s.line}</p>
+          {s.engage && <p class="svc-engage">{s.engage}</p>}
+          <div class="svc-proof">
+            {s.proof.map((p) => (
+              <a
+                class="chip"
+                href={p.href}
+                target={p.external ? '_blank' : undefined}
+                rel={p.external ? 'noopener' : undefined}
+              >
+                {p.name} {p.external ? '↗' : '↓'}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

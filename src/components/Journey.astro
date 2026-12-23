@@ -1,0 +1,26 @@
+---
+import { journey } from '../data/site.js';
+---
+
+<section class="journey" id="journey">
+  <div class="journey-in">
+    <div class="reveal">
+      <h2 class="h2">履历</h2>
+      <p class="journey-lede">不写 PPT 里的 AI，只做每天真的在用的产品</p>
+    </div>
+
+    <ol class="track">
+      {
+        journey.map((stop, idx) => (
+          <li class={`stop reveal${stop.now ? ' now' : ''}`}>
+            <span class="dot" aria-hidden="true" />
+            <span class="outline idx" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+            <span class="when">{stop.when}</span>
+            <h3>{stop.title}</h3>
+            <p>{stop.line}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

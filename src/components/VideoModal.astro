@@ -1,0 +1,28 @@
+---
+import { heroPoints } from '../data/site.js';
+---
+
+<div class="modal" id="video-modal" hidden>
+  <div class="modal-box modal-video-box" role="dialog" aria-modal="true" aria-label="2 分钟方法演示">
+    <button class="modal-x" type="button" data-video-close aria-label="关闭">×</button>
+    <h3>别再逼自己「把需求想清楚」</h3>
+    <p class="modal-hint">和 AI 高效协作的方法 · 2 分钟真实录屏</p>
+
+    <div class="modal-video-wrap">
+      <video
+        id="modal-hero-video"
+        src="/media/hero-demo.mp4"
+        poster="/media/hero-poster.jpg"
+        controls
+        playsinline
+        preload="none"
+        controlslist="nodownload noplaybackrate"
+        disablepictureinpicture
+      ></video>
+    </div>
+
+    <ul class="modal-points">
+      {heroPoints.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</div>

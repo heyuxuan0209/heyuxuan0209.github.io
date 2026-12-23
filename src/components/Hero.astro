@@ -1,103 +1,148 @@
 ---
-import { site, heroPoints } from '../data/site.js';
+import { site, services, workWall } from '../data/site.js';
 import { stats } from '../data/stats.js';
+
+// 20 齿星爆徽章 SVG 路径（与 Pomelo 版一致）
+const burstPoints = Array.from({ length: 40 }, (_, i) => {
+  const angle = (i * Math.PI) / 20 - Math.PI / 2;
+  const r = i % 2 === 0 ? 58 : 47;
+  return `${(60 + r * Math.cos(angle)).toFixed(1)},${(60 + r * Math.sin(angle)).toFixed(1)}`;
+}).join(' ');
 ---
 
-<header class="section hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="reveal">
-      <span class="hero-badge"><span class="dot"></span> build in public · 每周更新</span>
-
-      <h1>
-        我是<span class="grad">杰西卡</span><br />
-        做每天真的在用的 AI 产品
-      </h1>
-
-      <p class="hero-desc">{site.description}</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">
-          看作品
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+<header class="hero" id="top">
+  <!-- 桌面端右侧拼贴作品墙：悬停左侧服务标签时按 data-tags 高亮联动 -->
+  <div class="board" aria-label="作品墙">
+    {
+      workWall.map((item, idx) => (
+        <a
+          href={item.href}
+          class="print"
+          data-tags={item.tags.join(',')}
+          style={`left:${item.x}%;top:${item.y}%;width:${item.w}%;--r:${item.r}deg;--d:${idx * 70}ms`}
+        >
+          <span class="tape" aria-hidden="true" />
+          <img src={item.src} alt={item.alt} loading="eager" decoding="async" />
+          <span class="print-cap">{item.cap}</span>
         </a>
-        <a class="btn" href="#contact">找我聊聊</a>
+      ))
+    }
+  </div>
+
+  <div class="hero-core">
+    <div class="hero-words">
+      <p class="hello">你好，我是</p>
+      <h1 class="name">{site.name}</h1>
+      <p class="pitch">{site.pitch}</p>
+      <p class="roles">{site.role}</p>
+
+      <ul class="labels" aria-label="核心服务方向">
+        {
+          services.map((s) => (
+            <li class="label-item" data-service-item={s.id}>
+              <a class="label" href={`#svc-${s.id}`} data-service-trigger={s.id}>
+                <span class="star" style={`color:${s.color}`} aria-hidden="true">✦</span>
+                <span>{s.label}</span>
+              </a>
+              <div class="peek" role="tooltip">
+                <p>{s.line}</p>
+                <p class="peek-proof">代表作：{s.proof.map((p) => p.name).join(' · ')}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="hero-video-bar">
+        <button class="btn hero-video-btn" type="button" data-video-open>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72L19 12 8 5.14Z"></path>
+          </svg>
+          2 分钟看我怎么和 AI 协作
+        </button>
       </div>
     </div>
 
-    <!-- 字幕放在 .video-stage 里面：它和视频同宽，字幕才是真的居中 -->
-    <div class="video-stage reveal">
-        <div class="phone">
-          <div class="phone-screen">
-            <video
-              id="hero-video"
-              src="/media/hero-demo.mp4"
-              poster="/media/hero-poster.jpg"
-              playsinline
-              preload="none"
-              controlslist="nodownload noplaybackrate"
-              disablepictureinpicture
-            ></video>
-            <button class="play-overlay" id="hero-play" type="button" aria-label="播放演示视频">
-              <span class="play-btn">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5.14v13.72L19 12 8 5.14Z"></path>
-                </svg>
-              </span>
-              <span class="play-label">播放演示 · 2 分钟</span>
-            </button>
-          </div>
-        </div>
-      <p class="video-caption">别再逼自己「把需求想清楚」<br />—— 和 AI 协作的方法 · 2 分钟</p>
+    <div class="portrait-wrap">
+      <figure class="portrait">
+        <span class="tape tape-lg" aria-hidden="true" />
+        <img src="/media/jessica.jpg" alt="杰西卡的照片" width="740" height="812" loading="eager" />
+        <figcaption>{site.name}</figcaption>
+      </figure>
+
+      <div class="bursts">
+        <a class="burst" href="#contact" style="color:#b8341e">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points={burstPoints} fill="currentColor" stroke="#1b1a17" stroke-width="2.5" />
+          </svg>
+          <span style="color:#fff8ee">找我合作</span>
+        </a>
+        <a class="burst" href="#work" style="color:#2a48c9">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points={burstPoints} fill="currentColor" stroke="#1b1a17" stroke-width="2.5" />
+          </svg>
+          <span style="color:#f3f4ff">看作品</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- 三句话和数字名片从首屏下移，首屏只留「一句话 + 一个动作」 -->
-  <div class="wrap hero-belt reveal">
-    <ul class="hero-points">
-      {
-        heroPoints.map((t) => (
-          <li>
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M3 8.5 6.2 12 13 4.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>{t}</span>
-          </li>
-        ))
-      }
-    </ul>
+  <!-- 核心数据条：自动计算公开项目、GitHub Star、在线 Demo + 行业线 -->
+  <dl class="stats" aria-label="核心数据">
+    {
+      stats.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
 
-    <div class="hero-stats">
-      {
-        stats.map((s) => (
-          <div>
-            <div class="v">{s.value}</div>
-            <div class="l">{s.label}</div>
-          </div>
-        ))
-      }
-    </div>
+  <!-- 移动端横向滑动作品条 -->
+  <div class="strip" aria-label="作品预览">
+    {
+      workWall.map((item) => (
+        <a href={item.href} class="strip-print" style={`--r:${item.r}deg`}>
+          <span class="tape" aria-hidden="true" />
+          <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+          <span>{item.cap}</span>
+        </a>
+      ))
+    }
   </div>
 </header>
 
 <script>
-  const video = document.getElementById('hero-video');
-  const overlay = document.getElementById('hero-play');
-  if (video && overlay) {
-    // 控件只在开始播放后出现，封面态保持干净
-    overlay.addEventListener('click', () => {
-      video.controls = true;
-      overlay.hidden = true;
-      video.play().catch(() => {
-        overlay.hidden = false;
-      });
+  // 原生轻量交互：悬停/聚焦左侧服务标签时，右侧作品墙按 tag 实时高亮，同时点亮真人彩色照片
+  const hero = document.getElementById('top');
+  const items = document.querySelectorAll('[data-service-item]');
+  const prints = document.querySelectorAll('.board .print');
+
+  const setActive = (id) => {
+    if (!hero) return;
+    if (id) hero.dataset.active = id;
+    else delete hero.dataset.active;
+
+    items.forEach((el) => {
+      const match = el.dataset.serviceItem === id;
+      el.classList.toggle('open', match);
+      el.querySelector('.label')?.classList.toggle('on', match);
     });
-    video.addEventListener('ended', () => {
-      video.controls = false;
-      video.currentTime = 0;
-      video.load();
-      overlay.hidden = false;
+
+    prints.forEach((p) => {
+      const tags = (p.dataset.tags || '').split(',');
+      p.classList.toggle('lit', Boolean(id && tags.includes(id)));
+      p.classList.toggle('dim', Boolean(id && !tags.includes(id)));
     });
-  }
+  };
+
+  items.forEach((el) => {
+    const id = el.dataset.serviceItem;
+    el.addEventListener('mouseenter', () => setActive(id));
+    el.addEventListener('mouseleave', () => setActive(null));
+    const trigger = el.querySelector('[data-service-trigger]');
+    trigger?.addEventListener('focus', () => setActive(id));
+    trigger?.addEventListener('blur', () => setActive(null));
+  });
 </script>
