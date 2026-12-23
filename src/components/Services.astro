@@ -4,8 +4,8 @@ import { services } from '../data/site.js';
 
 <section class="section" id="services">
   <div class="sec-head reveal">
-    <h2 class="h2">我能帮你做什么</h2>
-    <a class="link" href="#contact">聊聊具体场景 ↗</a>
+    <h2 class="h2">我在做的三件事</h2>
+    <a class="link" href="#contact">找我聊聊 ↗</a>
   </div>
 
   <div class="svc-grid">
@@ -28,7 +28,7 @@ import { services } from '../data/site.js';
                 target={p.external ? '_blank' : undefined}
                 rel={p.external ? 'noopener' : undefined}
               >
-                {p.name} {p.external ? '↗' : '↓'}
+                {p.name} {p.external ? '↗' : p.href.startsWith('/') ? '→' : '↓'}
               </a>
             ))}
           </div>
