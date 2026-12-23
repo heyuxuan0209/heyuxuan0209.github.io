@@ -50,8 +50,8 @@ export const services = [
     num: '03',
     label: 'Build in Public · 实战方法论',
     title: 'Build in Public · 实战方法论',
-    line: '不讲空概念，每周公开拆解真实项目的做法和踩过的坑——结论好抄，踩过的坑更值钱。',
-    engage: '持续输出：公众号周更长文 / 小红书 / 真实录屏',
+    line: '定期公开拆解正在做的项目，把真实做法、踩坑过程记录下来。',
+    engage: '持续输出：公众号长文 / 小红书 / 实战录屏',
     color: '#f4c84a',
     ink: '#1b1a17',
     proof: [
@@ -154,7 +154,7 @@ export const workWall = [
   },
 ];
 
-// 履历时间轴（去公司名，突出大厂商分 → AI 公司产品负责人 & 500+商场落地 → AI 创业 → 独立 Builder）
+// 履历时间轴（去公司名，三段递进：大厂商分 → 头部 AI 公司 & 500+ 商场落地 → 独立创业实战与公开构建）
 export const journey = [
   {
     when: '2016–2019',
@@ -167,14 +167,9 @@ export const journey = [
     line: '历任头部 AI 公司产品负责人与大型商业集团 AI 业务负责人：先从 0→1 做出百万级商业化 AI 诊断产品，再把 AI 决策系统规模化嵌入 500+ 商场、10 万+ 商户的日常工作流。',
   },
   {
-    when: '2025–2026',
-    title: 'AI 创业实战 · 决策多 Agent',
-    line: '下场探索运营决策多 Agent 产品化，完整跑通从业务抽象、RAG 策略沉淀到一线执行闭环的 0→1 实战。',
-  },
-  {
-    when: 'NOW',
-    title: '独立 AI Builder · Build in Public',
-    line: '单干探索期，把 AI 用进自己每天的真实场景——从内容工作台、开源效率工具，到正在打磨的个人投资决策工作台；持续把做产品的过程和踩坑写成周更长文。',
+    when: '2025–NOW',
+    title: '独立 AI 产品人 · 创业实战与公开构建',
+    line: '下场实践运营决策多 Agent 产品化，跑通从业务抽象、RAG 策略沉淀到一线执行的 0→1 闭环；同时持续打磨个人内容工作台、开源工具与投资策略系统，并定期公开项目复盘。',
     now: true,
   },
 ];
@@ -183,10 +178,10 @@ export const journey = [
 export const heroPoints = [
   'AI 吃掉一切不产生理解的杂活；判断、观点、表达，留给人。',
   '不写 PPT 里的 AI，只做每天真的在用的产品。',
-  '做的过程公开写出来 —— 踩的坑比结论值钱。',
+  '把做产品的过程和踩坑经验记录下来。',
 ];
 
-export const cadence = { value: '周更', label: '公众号更新' };
+export const cadence = { value: '定期', label: '持续更新' };
 
 // 关注我 —— 电脑上扫码，手机上复制账号名去 App 里搜更快
 export const socials = [

@@ -663,8 +663,9 @@ a {
 
 .sec-sub {
   margin: 12px 0 0;
-  max-width: 44em;
+  max-width: 52em;
   color: var(--ink2);
+  text-wrap: pretty;
 }
 
 .sec-actions {
@@ -817,6 +818,7 @@ a {
   margin: 12px 0 0;
   color: var(--ink2);
   line-height: 1.88;
+  text-wrap: pretty;
 }
 
 .points {
@@ -831,6 +833,7 @@ a {
   position: relative;
   padding-left: 22px;
   color: var(--ink2);
+  text-wrap: pretty;
 }
 
 .points li::before {
@@ -1382,9 +1385,10 @@ a {
 
 .stop p {
   margin: 0;
-  max-width: 26em;
+  max-width: 28em;
   color: #efeadfb8;
   line-height: 1.85;
+  text-wrap: pretty;
 }
 
 .idx {
@@ -1864,8 +1868,8 @@ a {
   }
 
   .track {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
   }
 
   .track::before {
