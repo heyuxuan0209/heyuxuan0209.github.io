@@ -1077,13 +1077,167 @@ a {
 }
 
 /* ==========================================================================
-   写作精选书架（保持公众号头图 2.35:1 比例）
+   内容 · 精选（3 条过程演示视频 + 公众号精选长文书架，头图保持 2.35:1）
    ========================================================================== */
+.content-block {
+  margin-top: 52px;
+}
+
+.content-subhead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1b1a1724;
+}
+
+.content-kicker {
+  font-family: var(--lat);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--red);
+}
+
+.content-subhead h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.video-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 36px 28px;
+  margin-top: 32px;
+}
+
+.vcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 10px 20px;
+  border: 2px solid var(--ink);
+  background: #fdfcf8;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(var(--r));
+  box-shadow: 5px 7px 0 var(--ink);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.vcard:hover {
+  z-index: 4;
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 7px 11px 0 var(--red);
+}
+
+.vcard-thumb {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: #1b1a17;
+  aspect-ratio: 16 / 9;
+}
+
+.vcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.vcard:hover .vcard-thumb img {
+  transform: scale(1.03);
+}
+
+.vcard-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 4px;
+  background: var(--red);
+  color: #fff8ee;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1.15rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.vcard:hover .vcard-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.vcard-dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  background: #1b1a17e6;
+  color: #fff8ee;
+  border: 1px solid #fff8ee44;
+  font-family: var(--lat);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.vcard-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 4px 6px;
+}
+
+.vcard-tag {
+  padding: 2px 8px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.vcard-date {
+  font-family: var(--lat);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.vcard-title {
+  margin: 2px 4px 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.48;
+}
+
+.vcard-summary {
+  margin: 8px 4px 0;
+  color: var(--ink2);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
 .shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 40px 30px;
-  margin-top: 56px;
+  margin-top: 32px;
 }
 
 .art {
@@ -1612,6 +1766,10 @@ a {
   list-style: none;
   font-size: 0.875rem;
   color: var(--ink2);
+}
+
+.modal-points[hidden] {
+  display: none;
 }
 
 .modal-points li {

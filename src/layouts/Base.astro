@@ -177,14 +177,38 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
         if (e.target === wx) closeWx();
       });
 
-      // 2 分钟理念演示视频弹层
+      // 通用视频弹层（支持首屏 2 分钟理念演示 + 内容精选里的多条过程演示）
       const vModal = document.getElementById('video-modal');
       const vPlayer = document.getElementById('modal-hero-video');
-      const openVideo = () => {
+      const vTitle = document.getElementById('modal-video-title');
+      const vHint = document.getElementById('modal-video-hint');
+      const vPoints = document.getElementById('modal-video-points');
+      const defaultVideo = {
+        src: '/media/hero-demo.mp4',
+        poster: '/media/hero-poster.jpg',
+        title: '别再逼自己「把需求想清楚」',
+        hint: '和 AI 高效协作的方法 · 2 分钟真实录屏',
+      };
+      const openVideo = (trigger) => {
         if (!vModal) return;
+        const src = trigger?.dataset.videoSrc || defaultVideo.src;
+        const poster = trigger?.dataset.videoPoster || defaultVideo.poster;
+        const title = trigger?.dataset.videoTitle || defaultVideo.title;
+        const hint = trigger?.dataset.videoHint || defaultVideo.hint;
+        const showPoints = trigger?.dataset.videoPoints !== 'false';
+        if (vTitle) vTitle.textContent = title;
+        if (vHint) vHint.textContent = hint;
+        if (vPoints) vPoints.hidden = !showPoints;
         vModal.hidden = false;
         if (vPlayer) {
-          if (vPlayer.preload === 'none') {
+          const needSwap = vPlayer.getAttribute('src') !== src;
+          if (needSwap) {
+            vPlayer.pause();
+            vPlayer.setAttribute('src', src);
+            vPlayer.setAttribute('poster', poster);
+            vPlayer.preload = 'auto';
+            vPlayer.load();
+          } else if (vPlayer.preload === 'none') {
             vPlayer.preload = 'auto';
             vPlayer.load();
           }
@@ -199,7 +223,9 @@ const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
           vPlayer.currentTime = 0;
         }
       };
-      document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', openVideo));
+      document.querySelectorAll('[data-video-open]').forEach((b) =>
+        b.addEventListener('click', () => openVideo(b))
+      );
       document.querySelectorAll('[data-video-close]').forEach((b) => b.addEventListener('click', closeVideo));
       vModal?.addEventListener('click', (e) => {
         if (e.target === vModal) closeVideo();

@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site.js';
+import { site, featuredVideos } from '../data/site.js';
 import generated from '../data/articles.generated.json';
 import { pickFeatured } from '../data/featured-articles.js';
 
@@ -7,59 +7,107 @@ const all = generated ?? [];
 const posts = pickFeatured(all);
 const fmt = (d) => (d ? d.replace(/-/g, '.') : '');
 const tilts = ['-1.2deg', '1deg', '-0.8deg', '1.1deg', '-1deg', '0.8deg'];
+const videoTilts = ['-0.9deg', '0.8deg', '-0.7deg'];
 ---
 
 <section class="section" id="writing">
   <div class="sec-head reveal">
     <div>
-      <h2 class="h2">写作</h2>
+      <h2 class="h2">内容 · 精选</h2>
       <p class="sec-sub">
-        长文首发在公众号「{site.wechatAccount}」。这里放最能代表我在想什么的几篇 —— 结论好抄，坑不好抄。
+        长文首发公众号「{site.wechatAccount}」，高频干货与录屏发在小红书和视频号。这里放 3 条代表性的过程演示视频和几篇精选长文。
       </p>
     </div>
     <div class="sec-actions">
       <button class="btn btn-red" type="button" data-wx-open>订阅公众号</button>
+      <a class="btn btn-paper" href="#contact">去小红书 / 视频号 ↓</a>
       {all.length > posts.length && (
-        <a class="link" href="/writing/">全部 {all.length} 篇 →</a>
+        <a class="link" href="/writing/">全部 {all.length} 篇长文 →</a>
       )}
     </div>
   </div>
 
   {
-    posts.length === 0 ? (
-      <p class="sec-sub" style="margin-top:24px">
-        文章同步中，稍后再来 —— 或直接到公众号「{site.wechatAccount}」看。
-      </p>
-    ) : (
-      <div class="shelf">
-        {posts.map((p, i) => {
-          const href = p.url || '#contact';
-          const external = Boolean(p.url);
-          return (
-            <a
-              class="art reveal"
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener' : undefined}
-              style={`--r:${tilts[i % tilts.length]}`}
+    featuredVideos.length > 0 && (
+      <div class="content-block">
+        <div class="content-subhead reveal">
+          <span class="content-kicker">VIDEO DEMOS</span>
+          <h3>硬核过程演示</h3>
+        </div>
+        <div class="video-shelf">
+          {featuredVideos.map((v, i) => (
+            <button
+              type="button"
+              class="vcard reveal"
+              style={`--r:${videoTilts[i % videoTilts.length]}`}
+              data-video-open
+              data-video-src={v.src}
+              data-video-poster={v.poster}
+              data-video-title={v.title}
+              data-video-hint={`${v.tag} · ${v.duration} 真实录屏`}
+              data-video-points="false"
             >
               <span class="tape" aria-hidden="true" />
-              <div class="art-cover">
-                {p.cover ? (
-                  <img src={p.cover} alt={p.title} loading="lazy" decoding="async" />
-                ) : (
-                  <div class="art-cover-fallback">
-                    <span>{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                )}
+              <div class="vcard-thumb">
+                <img src={v.poster} alt={v.title} loading="lazy" decoding="async" />
+                <span class="vcard-play" aria-hidden="true">▶</span>
+                <span class="vcard-dur">{v.duration}</span>
               </div>
-              <span class="art-date">{fmt(p.date)}</span>
-              <h3 class="art-title">{p.title}</h3>
-              {p.summary && <p class="art-summary">{p.summary}</p>}
-            </a>
-          );
-        })}
+              <div class="vcard-meta">
+                <span class="vcard-tag">{v.tag}</span>
+                <span class="vcard-date">{v.date}</span>
+              </div>
+              <h4 class="vcard-title">{v.title}</h4>
+              <p class="vcard-summary">{v.summary}</p>
+            </button>
+          ))}
+        </div>
       </div>
     )
   }
+
+  <div class="content-block">
+    <div class="content-subhead reveal">
+      <span class="content-kicker">ESSAYS</span>
+      <h3>精选长文</h3>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="sec-sub" style="margin-top:24px">
+          文章同步中，稍后再来 —— 或直接到公众号「{site.wechatAccount}」看。
+        </p>
+      ) : (
+        <div class="shelf">
+          {posts.map((p, i) => {
+            const href = p.url || '#contact';
+            const external = Boolean(p.url);
+            return (
+              <a
+                class="art reveal"
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener' : undefined}
+                style={`--r:${tilts[i % tilts.length]}`}
+              >
+                <span class="tape" aria-hidden="true" />
+                <div class="art-cover">
+                  {p.cover ? (
+                    <img src={p.cover} alt={p.title} loading="lazy" decoding="async" />
+                  ) : (
+                    <div class="art-cover-fallback">
+                      <span>{String(i + 1).padStart(2, '0')}</span>
+                    </div>
+                  )}
+                </div>
+                <span class="art-date">{fmt(p.date)}</span>
+                <h4 class="art-title">{p.title}</h4>
+                {p.summary && <p class="art-summary">{p.summary}</p>}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
 </section>

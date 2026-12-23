@@ -37,7 +37,7 @@ export const services = [
     label: '个人 AI 工作台 & 开源工具',
     title: '个人 AI 工作台 & 开源工具',
     line: '用 AI 吃掉信息采集、整理、分析里的杂活，把判断和表达留给人，顺手把好用的模块开源出来。',
-    engage: '日常自用：内容创作飞轮 / 音视频精读 / 飞书 Agent 桥接',
+    engage: '日常自用：内容创作飞轮 / 音视频精读 / 个人 AI 助手矩阵（会议 · 复盘 · 知识 · 投资推送）',
     color: '#2a48c9',
     ink: '#f3f4ff',
     proof: [
@@ -55,9 +55,43 @@ export const services = [
     color: '#f4c84a',
     ink: '#1b1a17',
     proof: [
-      { name: '精选长文', href: '#writing' },
+      { name: '精选内容', href: '#writing' },
       { name: '全部归档', href: '/writing/' },
     ],
+  },
+];
+
+// 精选过程演示视频（点击站内弹层直接播放，更多短内容引导去小红书 / 视频号）
+export const featuredVideos = [
+  {
+    id: 'content-pipeline',
+    title: '一个人的内容流水线终于跑通了',
+    tag: '工作台演示',
+    duration: '02:52',
+    date: '2026.08',
+    summary: '从信息采集、飞书沉淀到多平台输出，完整演示个人内容工作台如何把杂活交给 AI。',
+    src: '/media/demo-content-pipeline.mp4',
+    poster: '/media/demo-content-pipeline.jpg',
+  },
+  {
+    id: 'codex-pitfalls',
+    title: '我和 Codex 合作踩了 3 个坑',
+    tag: '实战踩坑',
+    duration: '02:56',
+    date: '2026.09',
+    summary: '真实开发里的 3 个翻车现场与复盘——怎么给 AI 定边界、先看全局，少走弯路。',
+    src: '/media/demo-codex-pitfalls.mp4',
+    poster: '/media/demo-codex-pitfalls.jpg',
+  },
+  {
+    id: 'build-first',
+    title: 'AI 时代：先做出来，再学明白',
+    tag: '方法论',
+    duration: '04:15',
+    date: '2026.10',
+    summary: '从 Learn then do 到 Do then learn，讲清楚为什么先做出可运行的结果反而是最快学法。',
+    src: '/media/demo-build-first.mp4',
+    poster: '/media/demo-build-first.jpg',
   },
 ];
 
