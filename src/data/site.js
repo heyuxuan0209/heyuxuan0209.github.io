@@ -3,11 +3,11 @@ export const site = {
   name: '杰西卡',
   nameEn: 'Jessica',
   title: '杰西卡 · 帮企业把 AI 真正用进业务',
-  role: 'AI 产品经理 · FDE · 数字化转型专家',
+  role: 'AI 创业者 · FDE · 数字化转型专家',
   tagline: 'build in public',
   pitch: '帮企业把 AI 真正用进业务',
   description:
-    '杰西卡，AI 产品人 / FDE / 数字化转型专家。AI 产品 0→1、Agent 工作流落地、企业内部 AI 提效。',
+    '杰西卡，AI 创业者 / FDE / 数字化转型专家。AI 产品 0→1、Agent 工作流落地、企业内部 AI 提效。',
   url: 'https://heyuxuan0209.github.io',
   github: 'https://github.com/heyuxuan0209',
   githubUser: 'heyuxuan0209',
@@ -131,28 +131,28 @@ export const workWall = [
   },
 ];
 
-// 履历时间轴（修正时间标签对应关系）
+// 履历时间轴（去公司名，突出 10 年商业分析 → AI 0→1 → 500+商场 1→N → AI 创业主线）
 export const journey = [
   {
-    when: '起点',
-    title: '企业数字化落地',
-    line: '在企业侧做数字化转型，从系统到流程，一个个项目推到上线。',
+    when: '2016–2019',
+    title: '商业分析 · 看懂生意',
+    line: '在头部互联网与行研机构做商业分析，主笔千万级曝光行业白皮书——先从数据里看清实体生意的底层账。',
   },
   {
-    when: '2024–',
-    title: 'AI 产品经理',
-    line: '零售、法律、电商三条线的 AI 产品 0→1，做出能直接上手的 MVP。',
+    when: '2019–2022',
+    title: 'AI 产品 0→1 · 跑通闭环',
+    line: '负责商业地产与新零售 AI 产品，做出“异动→归因→行动”经营诊断闭环，完成头部客户百万级商业化交付。',
+  },
+  {
+    when: '2022–2025',
+    title: '规模化落地 · 500+ 商场',
+    line: '任大型商业集团 AI 与数字化转型总监，将预警决策与客流分析系统嵌入 500+ 商场、10 万+ 商户的日常工作流。',
   },
   {
     when: 'NOW',
-    title: '数字化转型顾问 / FDE',
-    line: '驻进业务现场，做企业内部 AI 提效和可复用的 Agent 工作流落地。',
+    title: 'AI 创业 · 决策多 Agent',
+    line: '下场 AI 创业，把十年一线经营判断拆成“预警→诊断→策略→巡检”多 Agent 闭环；同步通过开源与周更长文 build in public。',
     now: true,
-  },
-  {
-    when: '周更',
-    title: '公众号「杰西卡聊AI」',
-    line: '周更长文，项目复盘与方法论，把踩过的每一个坑公开写出来。',
   },
 ];
 
