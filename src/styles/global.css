@@ -708,8 +708,8 @@ a {
 }
 
 .svc-engage {
-  margin-top: auto !important;
-  padding-top: 12px;
+  margin-top: 16px !important;
+  padding-top: 14px;
   border-top: 1px dashed currentColor;
   font-size: 0.875rem;
   font-weight: 600;
@@ -720,6 +720,7 @@ a {
 .svc-proof {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 10px;
   margin-top: 20px;
 }
@@ -1855,11 +1856,19 @@ a {
 @media (min-width: 900px) {
   .svc-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 0 28px;
+  }
+
+  .svc {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    align-content: stretch;
   }
 
   .svc-engage {
-    min-height: 3.8em;
+    align-self: stretch;
   }
 
   .skill-grid {
