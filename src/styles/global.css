@@ -286,7 +286,7 @@ a {
 .hero {
   position: relative;
   min-height: calc(100svh - 74px);
-  padding: 48px clamp(24px, 5vw, 80px) 56px;
+  padding: 76px clamp(24px, 5vw, 80px) 64px;
   overflow: hidden;
 }
 
@@ -1906,14 +1906,14 @@ a {
   }
 
   .hero {
-    min-height: max(760px, 100svh - 74px);
+    min-height: max(820px, 100svh - 74px);
   }
 
   .hero-core {
     grid-template-columns: minmax(0, 1fr) 330px minmax(0, 1fr);
     align-items: start;
     gap: 40px;
-    padding-top: 12px;
+    padding-top: 20px;
   }
 
   .hero-words {
@@ -1923,7 +1923,7 @@ a {
   .portrait-wrap {
     grid-column: 2;
     width: 330px;
-    margin-top: 8px;
+    margin-top: 24px;
   }
 
   .stats {
